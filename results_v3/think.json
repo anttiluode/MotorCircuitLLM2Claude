@@ -1,0 +1,418 @@
+{
+ "block": 24,
+ "families": {
+  "test_direct/0": {
+   "strict": {
+    "n": 48,
+    "acc8": 0.9166666666666666,
+    "mean_err_deg": 9.887907861424779,
+    "ordered_steps": 8
+   },
+   "centered": {
+    "n": 48,
+    "acc8": 0.9375,
+    "mean_err_deg": 9.404571959243661,
+    "ordered_steps": 8
+   },
+   "thought_word_correct": 43,
+   "thought_no_compass_word": 0,
+   "n": 48,
+   "examples": [
+    {
+     "scene": "The well is to the north.",
+     "thought": "The well is to the north.",
+     "truth": "north"
+    },
+    {
+     "scene": "The well is to the northeast.",
+     "thought": "The well is to the northeast.",
+     "truth": "northeast"
+    },
+    {
+     "scene": "The well is to the east.",
+     "thought": "The well is to the east.",
+     "truth": "east"
+    },
+    {
+     "scene": "The well is to the southeast.",
+     "thought": "The well is to the southeast.",
+     "truth": "southeast"
+    },
+    {
+     "scene": "The well is to the south.",
+     "thought": "The well is to the south.",
+     "truth": "south"
+    },
+    {
+     "scene": "The well is to the southwest.",
+     "thought": "The well is to the southwest of the current location.",
+     "truth": "southwest"
+    },
+    {
+     "scene": "The well is to the west.",
+     "thought": "The well is to the west.",
+     "truth": "west"
+    },
+    {
+     "scene": "The well is to the northwest.",
+     "thought": "The well is to the northwest.",
+     "truth": "northwest"
+    }
+   ]
+  },
+  "test_direct/1": {
+   "strict": {
+    "n": 48,
+    "acc8": 0.9791666666666666,
+    "mean_err_deg": 6.268741591418098,
+    "ordered_steps": 8
+   },
+   "centered": {
+    "n": 48,
+    "acc8": 1.0,
+    "mean_err_deg": 6.012733304422536,
+    "ordered_steps": 8
+   },
+   "thought_word_correct": 47,
+   "thought_no_compass_word": 1,
+   "n": 48,
+   "examples": [
+    {
+     "scene": "Far to the north stands a well.",
+     "thought": "Far to the north stands a well.",
+     "truth": "north"
+    },
+    {
+     "scene": "Far to the northeast stands a well.",
+     "thought": "Far to the northeast stands a well.",
+     "truth": "northeast"
+    },
+    {
+     "scene": "Far to the east stands a well.",
+     "thought": "Far to the east stands a well.",
+     "truth": "east"
+    },
+    {
+     "scene": "Far to the southeast stands a well.",
+     "thought": "Far to the southeast stands a well.",
+     "truth": "southeast"
+    },
+    {
+     "scene": "Far to the south stands a well.",
+     "thought": "Far to the south stands a well.",
+     "truth": "south"
+    },
+    {
+     "scene": "Far to the southwest stands a well.",
+     "thought": "To the southwest.",
+     "truth": "southwest"
+    },
+    {
+     "scene": "Far to the west stands a well.",
+     "thought": "Far to the west stands a well.",
+     "truth": "west"
+    },
+    {
+     "scene": "Far to the northwest stands a well.",
+     "thought": "Far to the northwest stands a well.",
+     "truth": "northwest"
+    }
+   ]
+  },
+  "test_direct/2": {
+   "strict": {
+    "n": 48,
+    "acc8": 0.9583333333333334,
+    "mean_err_deg": 11.314531265514589,
+    "ordered_steps": 8
+   },
+   "centered": {
+    "n": 48,
+    "acc8": 0.9583333333333334,
+    "mean_err_deg": 12.05519285101548,
+    "ordered_steps": 8
+   },
+   "thought_word_correct": 48,
+   "thought_no_compass_word": 0,
+   "n": 48,
+   "examples": [
+    {
+     "scene": "A well waits north of here.",
+     "thought": "The well is north of the observer.",
+     "truth": "north"
+    },
+    {
+     "scene": "A well waits northeast of here.",
+     "thought": "The well is northeast of here.",
+     "truth": "northeast"
+    },
+    {
+     "scene": "A well waits east of here.",
+     "thought": "The well is east of here.",
+     "truth": "east"
+    },
+    {
+     "scene": "A well waits southeast of here.",
+     "thought": "The well is southeast of here.",
+     "truth": "southeast"
+    },
+    {
+     "scene": "A well waits south of here.",
+     "thought": "The well is south of here.",
+     "truth": "south"
+    },
+    {
+     "scene": "A well waits southwest of here.",
+     "thought": "The well is southwest of here.",
+     "truth": "southwest"
+    },
+    {
+     "scene": "A well waits west of here.",
+     "thought": "The well is west of here.",
+     "truth": "west"
+    },
+    {
+     "scene": "A well waits northwest of here.",
+     "thought": "The well is northwest of here.",
+     "truth": "northwest"
+    }
+   ]
+  },
+  "test_direct/3": {
+   "strict": {
+    "n": 48,
+    "acc8": 0.9583333333333334,
+    "mean_err_deg": 7.511851498861645,
+    "ordered_steps": 8
+   },
+   "centered": {
+    "n": 48,
+    "acc8": 0.8541666666666666,
+    "mean_err_deg": 10.058525397307568,
+    "ordered_steps": 8
+   },
+   "thought_word_correct": 47,
+   "thought_no_compass_word": 1,
+   "n": 48,
+   "examples": [
+    {
+     "scene": "Look north: there is the well.",
+     "thought": "The well is to the north.",
+     "truth": "north"
+    },
+    {
+     "scene": "Look northeast: there is the well.",
+     "thought": "The well is to the northeast of where I am.",
+     "truth": "northeast"
+    },
+    {
+     "scene": "Look east: there is the well.",
+     "thought": "The well is to the east.",
+     "truth": "east"
+    },
+    {
+     "scene": "Look southeast: there is the well.",
+     "thought": "The well is to the southeast.",
+     "truth": "southeast"
+    },
+    {
+     "scene": "Look south: there is the well.",
+     "thought": "The well is to the south.",
+     "truth": "south"
+    },
+    {
+     "scene": "Look southwest: there is the well.",
+     "thought": "The well is to the southwest.",
+     "truth": "southwest"
+    },
+    {
+     "scene": "Look west: there is the well.",
+     "thought": "The well is to the west.",
+     "truth": "west"
+    },
+    {
+     "scene": "Look northwest: there is the well.",
+     "thought": "The well is located in the northwest direction.",
+     "truth": "northwest"
+    }
+   ]
+  },
+  "test_indirect/0": {
+   "strict": {
+    "n": 48,
+    "acc8": 0.20833333333333334,
+    "mean_err_deg": 65.74483778889606,
+    "ordered_steps": 2
+   },
+   "centered": {
+    "n": 48,
+    "acc8": 0.22916666666666666,
+    "mean_err_deg": 60.44118210516429,
+    "ordered_steps": 3
+   },
+   "thought_word_correct": 0,
+   "thought_no_compass_word": 48,
+   "n": 48,
+   "examples": [
+    {
+     "scene": "The well is toward the pole star.",
+     "thought": "The well is at the pole star.",
+     "truth": "north"
+    },
+    {
+     "scene": "The well is toward the gap between the sunrise and the pole star.",
+     "thought": "The well is in the direction of the gap between the sunrise and the pole star.",
+     "truth": "northeast"
+    },
+    {
+     "scene": "The well is toward the sunrise.",
+     "thought": "The well is in the direction of the sunrise.",
+     "truth": "east"
+    },
+    {
+     "scene": "The well is toward the gap between the sunrise and the midday sun.",
+     "thought": "The well is between the sunrise and midday sun.",
+     "truth": "southeast"
+    },
+    {
+     "scene": "The well is toward the midday sun.",
+     "thought": "The well is in the midday sun.",
+     "truth": "south"
+    },
+    {
+     "scene": "The well is toward the gap between the sunset and the midday sun.",
+     "thought": "The well is between sunset and midday.",
+     "truth": "southwest"
+    },
+    {
+     "scene": "The well is toward the sunset.",
+     "thought": "The well is toward the sunset, so it is in the direction of the sunset.",
+     "truth": "west"
+    },
+    {
+     "scene": "The well is toward the gap between the sunset and the pole star.",
+     "thought": "The well is between the sunset and the pole star.",
+     "truth": "northwest"
+    }
+   ]
+  },
+  "test_indirect/1": {
+   "strict": {
+    "n": 48,
+    "acc8": 0.3541666666666667,
+    "mean_err_deg": 52.60727006619405,
+    "ordered_steps": 3
+   },
+   "centered": {
+    "n": 48,
+    "acc8": 0.3541666666666667,
+    "mean_err_deg": 51.339072109036955,
+    "ordered_steps": 4
+   },
+   "thought_word_correct": 5,
+   "thought_no_compass_word": 43,
+   "n": 48,
+   "examples": [
+    {
+     "scene": "The well lies in the direction of the pole star.",
+     "thought": "The well is in the direction of the pole star.",
+     "truth": "north"
+    },
+    {
+     "scene": "The well lies in the direction of the gap between the sunrise and the pole star.",
+     "thought": "The well is in the direction of the gap between the sunrise and the pole star.",
+     "truth": "northeast"
+    },
+    {
+     "scene": "The well lies in the direction of the sunrise.",
+     "thought": "The well is in the direction of the sunrise, which means it is in the east.",
+     "truth": "east"
+    },
+    {
+     "scene": "The well lies in the direction of the gap between the sunrise and the midday sun.",
+     "thought": "The well is in the direction of the midday sun.",
+     "truth": "southeast"
+    },
+    {
+     "scene": "The well lies in the direction of the midday sun.",
+     "thought": "The well is in the direction of the midday sun.",
+     "truth": "south"
+    },
+    {
+     "scene": "The well lies in the direction of the gap between the sunset and the midday sun.",
+     "thought": "The well is in the direction of the midday sun.",
+     "truth": "southwest"
+    },
+    {
+     "scene": "The well lies in the direction of the sunset.",
+     "thought": "The well is in the direction of the sunset, which means it is in the west.",
+     "truth": "west"
+    },
+    {
+     "scene": "The well lies in the direction of the gap between the sunset and the pole star.",
+     "thought": "The well is in the direction of the gap between the sunset and the pole star.",
+     "truth": "northwest"
+    }
+   ]
+  },
+  "test_indirect/2": {
+   "strict": {
+    "n": 48,
+    "acc8": 0.3541666666666667,
+    "mean_err_deg": 71.49589047916139,
+    "ordered_steps": 4
+   },
+   "centered": {
+    "n": 48,
+    "acc8": 0.2708333333333333,
+    "mean_err_deg": 72.99667861070363,
+    "ordered_steps": 3
+   },
+   "thought_word_correct": 9,
+   "thought_no_compass_word": 34,
+   "n": 48,
+   "examples": [
+    {
+     "scene": "Face the pole star and you face the well.",
+     "thought": "To the north.",
+     "truth": "north"
+    },
+    {
+     "scene": "Face the gap between the sunrise and the pole star and you face the well.",
+     "thought": "The well is behind you.",
+     "truth": "northeast"
+    },
+    {
+     "scene": "Face the sunrise and you face the well.",
+     "thought": "The well is behind you.",
+     "truth": "east"
+    },
+    {
+     "scene": "Face the gap between the sunrise and the midday sun and you face the well.",
+     "thought": "The well is behind you.",
+     "truth": "southeast"
+    },
+    {
+     "scene": "Face the midday sun and you face the well.",
+     "thought": "To the south.",
+     "truth": "south"
+    },
+    {
+     "scene": "Face the gap between the sunset and the midday sun and you face the well.",
+     "thought": "The well is behind you.",
+     "truth": "southwest"
+    },
+    {
+     "scene": "Face the sunset and you face the well.",
+     "thought": "The well is behind you.",
+     "truth": "west"
+    },
+    {
+     "scene": "Face the gap between the sunset and the pole star and you face the well.",
+     "thought": "The well is behind you.",
+     "truth": "northwest"
+    }
+   ]
+  }
+ }
+}

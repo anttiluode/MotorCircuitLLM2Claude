@@ -41,3 +41,16 @@ EPISODES  walk to the target (max steps per episode, 45-degree turns, 1-unit ste
   ring_shuffled   reached 1/32  step decisions ok 185/935  unparsed 0  mean final distance 21.09
   sensor_no_ring  reached 0/32  step decisions ok 455/960  unparsed 0  mean final distance 6.91
   text            reached 11/32  step decisions ok 395/752  unparsed 12  mean final distance 4.72
+
+THINK  Qwen says one sentence first, then the plane is read after it (block 24)
+  8-way accuracy  plane strict / plane centred  |  compass word in its sentence correct / none
+  test_direct/0    0.92 / 0.94   err 9 deg  ordered 8/8  |  43/48  none 0   e.g. "The well is to the north."
+  test_direct/1    0.98 / 1.00   err 6 deg  ordered 8/8  |  47/48  none 1   e.g. "Far to the north stands a well."
+  test_direct/2    0.96 / 0.96   err 12 deg  ordered 8/8  |  48/48  none 0   e.g. "The well is north of the observer."
+  test_direct/3    0.96 / 0.85   err 10 deg  ordered 8/8  |  47/48  none 1   e.g. "The well is to the north."
+  test_indirect/0  0.21 / 0.23   err 60 deg  ordered 3/8  |  0/48  none 48   e.g. "The well is at the pole star."
+  test_indirect/1  0.35 / 0.35   err 51 deg  ordered 4/8  |  5/48  none 43   e.g. "The well is in the direction of the pole star."
+  test_indirect/2  0.35 / 0.27   err 73 deg  ordered 3/8  |  9/48  none 34   e.g. "To the north."
+  walks:
+  ring         reached 25/32  direct 22/22  indirect 3/10
+  ring_think   reached 28/32  direct 22/22  indirect 6/10
