@@ -81,7 +81,22 @@ python3.13 talk.py
 
 `left`, `right`, `spin 180`, `walk 3` move the body; `go well` walks to the well with the ring steering while Qwen says where the well is at every step; `look` shows the true state for the viewer; anything else is a question ("Is the lamp behind me?"). Qwen hears none of your commands, only the felt direction of whatever object your question names.
 
-**What I expect.** Sensation beats words by a wide margin on `where` and `spin`. On `side` and `turn`, which it was never trained on, I expect sensation to transfer, and the decisive number is `turn`: if Qwen feels "it is to my right" and then says "turn right", the mirror is gone, because Qwen never had to rotate anything. If it feels right and still says "turn left", the mirror lives in Qwen's action step itself. Both outcomes are worth knowing. The token is a learned input, so a trained-format win on `where` alone would prove little; the untrained questions, held-out objects and between-angles are the real tests.
+**Result (Dec 14, [results_sense](results_sense/summary.txt)).**
+
+| Question | Felt (2 tokens) | Told in words |
+|---|---|---|
+| where (trained format, held-out objects) | **376/384** | 58/384 |
+| spin, 1-3 secret spins | **94/96** | 9/96 |
+| side (never trained) | 144/288 | 146/288 |
+| turn (never trained) | 128/288: "Turn left" every time | 144/288: right turns 16/144 |
+| between two trained angles | 13/48 | |
+| controls on `where` | no tokens 0/384, random angle 45/384 (chance 48) | |
+
+The token works only inside the sentence it was trained on. There, Qwen reports the felt direction almost perfectly, including after secret spins it was never told about. Outside it, the token is ignored: asked "Is the well on my left or my right?", Qwen gives the same answer for an object whatever the angle ("The well is on your right." 24 times), and asked which way to turn it says "Turn left" 288 times out of 288. Between the trained angles it produces off-topic sentences ("The well is located behind the house."). The training loss reached 0.000: with one question and one answer pattern, the projector learned 8 triggers for 8 sentences, not a direction Qwen reasons with.
+
+Both arms say "turn left" almost always, so "turn left" looks like Qwen-1.7B's default answer to this question, not something either input produces. The ring has to own the action; Qwen can only report.
+
+**What I expected** (written before the run). Sensation beats words by a wide margin on `where` and `spin`. On `side` and `turn`, which it was never trained on, I expect sensation to transfer, and the decisive number is `turn`: if Qwen feels "it is to my right" and then says "turn right", the mirror is gone, because Qwen never had to rotate anything. If it feels right and still says "turn left", the mirror lives in Qwen's action step itself. Both outcomes are worth knowing. The token is a learned input, so a trained-format win on `where` alone would prove little; the untrained questions, held-out objects and between-angles are the real tests.
 
 ## Run 4 · think, then read
 
