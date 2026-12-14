@@ -1,0 +1,14 @@
+SENSATION  the ring's egocentric answer injected as 2 soft tokens; Qwen frozen
+
+training loss: first 50 steps 4.255, last 50 steps 0.000
+
+  question      sense (felt)      text (told in words)
+  where      376/384 (unparsed 8)     58/384 (unparsed 0)
+  side       144/288 (unparsed 8)    146/288 (unparsed 0)
+  turn       128/288 (unparsed 0)    144/288 (unparsed 0)
+  spin        94/96 (unparsed 2)      9/96 (unparsed 28)
+  between     13/48 name a neighbouring direction (never trained)
+  control no_sense      where 0/384
+  control random_sense  where 45/384
+  turn/sense: right-turn scenes 0/144, left-turn scenes 128/144
+  turn/text: right-turn scenes 16/144, left-turn scenes 128/144
