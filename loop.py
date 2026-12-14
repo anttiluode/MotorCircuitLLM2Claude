@@ -162,6 +162,16 @@ def stage_openloop(model, tok, args):
 
 
 # ---------------------------------------------------------------- ego
+OPTIONS = ['left', 'right', 'straight']
+
+
+def closing(rng):
+    """Ask for a Final line, listing the three options in a random order."""
+    order = list(rng.permutation(OPTIONS))
+    return order, (f'Think briefly if you need to, then end with one line that starts with '
+                   f'"Final:" followed by one of these words: {order[0]}, {order[1]}, {order[2]}.')
+
+
 def stage_ego(model, tok, args):
     block, plane, shuffled, centers = load_plane(args.out)
     test = split_objects(args.seed)['test']
@@ -176,9 +186,12 @@ def stage_ego(model, tok, args):
                     rows.append({'obj': obj, 'family': fam, 'template': t, 'h': h, 'b': b,
                                  'text': text, 'ego_deg': int(round(float(np.degrees(wrap((b - h) * STEP)))))})
     log(f'ego: {len(rows)} scenes')
-    prompts = [f'You are facing {DIRECTIONS[r["h"]]}. {r["text"]} To face the {r["obj"]}, '
-               f'should you turn left, turn right, or keep going straight? '
-               f'Think briefly if you need to, then end with one line: Final: left, Final: right or Final: straight.' for r in rows]
+    orng = np.random.default_rng(args.seed + 7)
+    prompts = []
+    for r in rows:
+        r['options'], tail = closing(orng)
+        prompts.append(f'You are facing {DIRECTIONS[r["h"]]}. {r["text"]} To face the {r["obj"]}, '
+                       f'should you turn left, turn right, or keep going straight? {tail}')
     replies = qwen.reply(model, tok, prompts, max_new_tokens=args.max_new_tokens, batch=args.batch)
     zs = read_bearings(model, tok, args, [(r['text'], r['family'], r['template'], r['obj']) for r in rows],
                        plane, centers, block)
@@ -201,6 +214,7 @@ def stage_ego(model, tok, args):
         for arm in ['text', 'ring', 'shuffled']:
             s[arm] = sum(r[arm + '_ok'] for r in sub)
         s['text_unparsed'] = sum(r['text_action'] is None for r in sub)
+        s['text_says_first_option'] = sum(r['text_action'] == r['options'][0] for r in sub)
         s['text_answers'] = {a: sum(r['text_action'] == a for r in sub)
                              for a in ['left', 'right', 'straight', None]}
         by = {}
@@ -215,7 +229,7 @@ def stage_ego(model, tok, args):
 
 
 # ---------------------------------------------------------------- episodes
-ARMS = ['oracle', 'ring', 'ring_shuffled', 'sensor_no_ring', 'text']
+ARMS = ['oracle', 'ring', 'ring_noisy', 'ring_shuffled', 'sensor_no_ring', 'text']
 
 
 def stage_episodes(model, tok, args):
@@ -225,7 +239,9 @@ def stage_episodes(model, tok, args):
         test = split_objects(args.seed)['test']  # objects never used to fit the plane
         eps = [Episode(np.random.default_rng(args.seed * 1000 + i), args.max_steps, test)
                for i in range(args.episodes)]
-        rings = [HeadingRing(heading=e.heading_true, noise=args.ring_noise, seed=i)
+        noise = args.noisy_ring if arm == 'ring_noisy' else args.ring_noise
+        orng = np.random.default_rng(args.seed + 11)
+        rings = [HeadingRing(heading=e.heading_true, noise=noise, seed=i)
                  for i, e in enumerate(eps)]
         records = [[] for _ in eps]
         while True:
@@ -234,10 +250,12 @@ def stage_episodes(model, tok, args):
                 break
             scenes = [eps[i].scene() for i in live]
             if arm == 'text':
-                prompts = [f'You are facing {DIRECTIONS[index_of(eps[i].heading_true)]}. {s[1]} '
-                           f'To reach the {eps[i].obj}, should you turn left, turn right, or go '
-                           f'straight ahead? Think briefly if you need to, then end with one line: Final: left, Final: right or Final: straight.'
-                           for i, s in zip(live, scenes)]
+                prompts = []
+                for i, sc in zip(live, scenes):
+                    _, tail = closing(orng)
+                    prompts.append(f'You are facing {DIRECTIONS[index_of(eps[i].heading_true)]}. {sc[1]} '
+                                   f'To reach the {eps[i].obj}, should you turn left, turn right, or go '
+                                   f'straight ahead? {tail}')
                 acts = [qwen.parse_action(a) for a in qwen.reply(model, tok, prompts, max_new_tokens=args.max_new_tokens, batch=args.batch)]
             elif arm == 'oracle':
                 acts = [decide(egocentric(d * STEP, eps[i].heading_true)) for i, (d, _) in zip(live, scenes)]
@@ -307,7 +325,8 @@ def write_summary(out):
         lines.append('EGO  one decision: left / right / straight to face the object')
         for fam, v in s.items():
             lines.append(f'  {fam:9s} text {v["text"]}/{v["n"]}  ring {v["ring"]}/{v["n"]}  '
-                         f'shuffled {v["shuffled"]}/{v["n"]}  text answers {v["text_answers"]}')
+                         f'shuffled {v["shuffled"]}/{v["n"]}  text answers {v["text_answers"]}  '
+                         f'text says first-listed option {v.get("text_says_first_option", "-")}')
         v = s['all']['by_ego_deg']
         lines.append('  by egocentric angle (text/ring): ' + '  '.join(
             f'{k}:{x["text"]}/{x["ring"]} of {x["n"]}' for k, x in v.items()))
@@ -330,13 +349,14 @@ def main(argv=None):
     ap.add_argument('--model', default=qwen.MODEL)
     ap.add_argument('--revision', default=qwen.REVISION)
     ap.add_argument('--device', default='auto')
-    ap.add_argument('--out', default='results_v2')
+    ap.add_argument('--out', default='results_v3')
     ap.add_argument('--batch', type=int, default=16)
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--stages', default='sensor,openloop,ego,episodes')
     ap.add_argument('--episodes', type=int, default=32)
     ap.add_argument('--max-steps', type=int, default=30)
     ap.add_argument('--ring-noise', type=float, default=0.0)
+    ap.add_argument('--noisy-ring', type=float, default=0.1, help='bump noise for the ring_noisy arm')
     ap.add_argument('--openloop-reps', type=int, default=3)
     ap.add_argument('--max-new-tokens', type=int, default=96)
     ap.add_argument('--tiny', action='store_true', help='random tiny Qwen3, offline test only')

@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 
 from ring import DIRECTIONS
 
-out = sys.argv[1] if len(sys.argv) > 1 else 'results_v2'
+out = sys.argv[1] if len(sys.argv) > 1 else 'results_v3'
 COLORS = plt.cm.hsv(np.arange(8) / 8)
 
 p = os.path.join(out, 'sensor.json')

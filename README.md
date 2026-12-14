@@ -30,12 +30,12 @@ python3.13 loop.py
 python3.13 plot.py
 ```
 
-Results go to `results_v2`.
+Results go to `results_v3`.
 For less memory: `python3.13 loop.py --batch 4`. To repeat a single stage: `python3.13 loop.py --stages ego` (the `ego` and `episodes` stages need the `plane.npz` written by `sensor`). Then send back:
 
 ```powershell
-git add -f results_v2/summary.txt results_v2/*.json results_v2/*.png
-git commit -m "Qwen3-1.7B run 2"
+git add -f results_v3/summary.txt results_v3/*.json results_v3/*.png
+git commit -m "Qwen3-1.7B run 3"
 git push
 ```
 
@@ -49,6 +49,16 @@ The unit tests use a tiny randomly initialised Qwen3 and a word tokenizer. They 
 * **Two bugs on my side.** A 12-token reply budget cut off Qwen's step-by-step answers: 2-4 turn open-loop trials (23/24 unparsed each) and 220 text episode steps are invalid.
 
 Run 2 changes two things. The plane is also read at a **probe position**, `<sentence> So the <object> is to the`, where Qwen is about to name the direction, and that position drives the ring. Text replies get 96 tokens and are parsed from a closing `Final:` line.
+
+## Run 2 (Dec 14, [results_v2](results_v2/summary.txt))
+
+* **The probe position fixed the sensor.** Read at `… So the well is to the`, the plane peaks at block 24 with held-out accuracy 0.90-1.00 on every compass-word template, all 8 directions in order, mean error 8-12 degrees. Strict and centred scores now agree, so the template offsets that broke run 1 are gone. The direction is gathered late: validation accuracy is 0.2-0.35 through block 18, then 0.54, 0.65, 0.84, 0.96 at blocks 19-22.
+* **The loop now reaches every direct-wording target: 22/22**, and 25/32 overall, against 1/32 with a shuffled plane and 0/32 without the ring. Single decisions: 377/384 direct (shuffled 133/384).
+* **Wording with no compass word is partial.** 0.19-0.27 accuracy (chance 0.125), mean error about 62 degrees. The pole star lands near north and the "gap between sunrise and pole star" near northeast, but the midday sun does not land south (fair: that is only south in the northern hemisphere) and the west-side cues bunch together between 200 and 250 degrees. Single decisions on this wording: 239/384 against 135/384 shuffled. Indirect walks: 3/10.
+* **The text arm of run 2 is invalid, my fault again.** The prompt ended with "Final: left, Final: right or Final: straight", and Qwen copied the first option: 765 of 768 replies were "Final: left". The 0/32 text walks are the creature spinning left. Run 3 lists the three options in a random order on every prompt and counts how often Qwen picks the first-listed one.
+* **Open loop, parsed this time:** 5/24, 0/24, 3/24 and 2/24 correct after 1-4 turns, below the 6/24 you would get by guessing among the four reachable headings. One example: facing north, turn left, Qwen answers "Final: East", the mirror image of west.
+
+Run 3 also adds `ring_noisy`, a ring whose bump gets 10% noise every turn, to check that the clip-and-normalise step holds the heading.
 
 ## Stages
 
