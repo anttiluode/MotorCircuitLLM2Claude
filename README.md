@@ -54,6 +54,8 @@ Run 2 changes two things. The plane is also read at a **probe position**, `<sent
 
 Wording with no compass word ("toward the sunrise") reads only coarsely at the probe, because at that point Qwen has not worked out what the cue means. Run 4 lets Qwen say one sentence first ("Where is the well? Reply with one short sentence."), then reads the plane at `So the well is to the` placed **after Qwen's own words**. Qwen's words supply what it knows about the world; the plane, not its words, supplies the answer, and the ring still does every turn.
 
+**Result (Dec 14, in [results_v3/summary.txt](results_v3/summary.txt)).** Walks: 28/32 with thinking against 25/32 without, all of the gain on wording with no compass word (6/10 against 3/10; correct steps 93/216 against 67/240). With 10 such episodes, read that as suggestive. The plane after thinking reads that wording at 0.21-0.35 (0.19-0.27 before). Qwen's sentence mostly restates the cue ("The well is in the direction of the pole star."): only 19 of 144 sentences contain a compass word, 14 of them right. One wording, "Face the sunset and you face the well.", makes it say "The well is behind you." for 6 of 8 directions. The plane still beats its words (0.21-0.35 against 0-19% correct compass words), so the geometry carries some direction the sentence never states. Compass wording is unchanged at 0.85-1.00. The limit here is a 1.7B model's knowledge of the cues, not the readout.
+
 It reuses the run-3 plane, so only the new stage runs:
 
 ```powershell
