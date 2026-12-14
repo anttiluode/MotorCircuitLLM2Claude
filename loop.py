@@ -32,6 +32,14 @@ def log(*a):
 
 
 # ---------------------------------------------------------------- sensor
+POSITIONS = {
+    # last token of the plain sentence
+    'end': lambda text, obj: text,
+    # the point where Qwen is about to name the direction
+    'probe': lambda text, obj: f'{text} So the {obj} is to the',
+}
+
+
 def stage_sensor(model, tok, args):
     split = split_objects(args.seed)
     sets = {
@@ -42,57 +50,62 @@ def stage_sensor(model, tok, args):
         # label-free centring: val objects, every direction, each template
         'calib': sensor_set(split['val'], ['direct', 'indirect']),
     }
-    texts = sorted({r['text'] for rows in sets.values() for r in rows})
-    log(f'sensor: {len(texts)} sentences, {qwen.n_blocks(model)} blocks')
-    H = qwen.hidden_last(model, tok, texts, batch=args.batch)
-    idx = {t: i for i, t in enumerate(texts)}
+    report = {'positions': {}, 'used': 'probe'}
+    for pos, make in POSITIONS.items():
+        texts = sorted({make(r['text'], r['obj']) for rows in sets.values() for r in rows})
+        log(f'sensor [{pos}]: {len(texts)} sentences, {qwen.n_blocks(model)} blocks')
+        H = qwen.hidden_last(model, tok, texts, batch=args.batch)
+        idx = {t: i for i, t in enumerate(texts)}
 
-    def X(rows, b):
-        return H[b, [idx[r['text']] for r in rows]]
+        def X(rows, b):
+            return H[b, [idx[make(r['text'], r['obj'])] for r in rows]]
 
-    def D(rows):
-        return np.array([r['d'] for r in rows])
+        def D(rows):
+            return np.array([r['d'] for r in rows])
 
-    def centers(b):
-        c = {}
-        for fam, ts in FAMILIES.items():
-            for t in range(len(ts)):
-                rows = [r for r in sets['calib'] if r['family'] == fam and r['template'] == t]
-                c[(fam, t)] = X(rows, b).mean(0)
-        return c
+        def centers(b):
+            c = {}
+            for fam, ts in FAMILIES.items():
+                for t in range(len(ts)):
+                    rows = [r for r in sets['calib'] if r['family'] == fam and r['template'] == t]
+                    c[(fam, t)] = X(rows, b).mean(0)
+            return c
 
-    curve = []
-    for b in range(H.shape[0]):
-        p = sensor.fit(X(sets['train'], b), D(sets['train']))
-        v = sensor.score(sensor.angles(X(sets['val'], b), p), D(sets['val']))
-        cs = centers(b)
-        ind = sets['test_indirect']
-        a = np.concatenate([sensor.angles(X([r], b), p, cs[(r['family'], r['template'])]) for r in ind])
-        curve.append({'block': b, 'val_acc8': v['acc8'], 'val_err': v['mean_err_deg'],
-                      'indirect_acc8_centered': sensor.score(a, D(ind))['acc8']})
-    best = max(curve, key=lambda c: (c['val_acc8'], -c['val_err']))['block']
-    log(f'sensor: best block {best} by validation (direct wording, held-out objects)')
+        curve = []
+        for b in range(H.shape[0]):
+            p = sensor.fit(X(sets['train'], b), D(sets['train']))
+            v = sensor.score(sensor.angles(X(sets['val'], b), p), D(sets['val']))
+            cs = centers(b)
+            ind = sets['test_indirect']
+            a = np.concatenate([sensor.angles(X([r], b), p, cs[(r['family'], r['template'])]) for r in ind])
+            curve.append({'block': b, 'val_acc8': v['acc8'], 'val_err': v['mean_err_deg'],
+                          'indirect_acc8_centered': sensor.score(a, D(ind))['acc8']})
+        best = max(curve, key=lambda c: (c['val_acc8'], -c['val_err']))['block']
+        log(f'sensor [{pos}]: best block {best} by validation (direct wording, held-out objects)')
 
-    plane = sensor.fit(X(sets['train'], best), D(sets['train']))
-    shuffled = sensor.fit(X(sets['train'], best), D(sets['train']), np.random.default_rng(args.seed), True)
-    cs = centers(best)
-    report = {'block': best, 'curve': curve, 'families': {}}
-    for name in ['test_direct', 'test_indirect']:
-        rows = sets[name]
-        for t in sorted({r['template'] for r in rows}):
-            sub = [r for r in rows if r['template'] == t]
-            strict = sensor.score(sensor.angles(X(sub, best), plane), D(sub))
-            cen = sensor.score(sensor.angles(X(sub, best), plane, cs[(sub[0]['family'], t)]), D(sub))
-            ctrl = sensor.score(sensor.angles(X(sub, best), shuffled, cs[(sub[0]['family'], t)]), D(sub))
-            z = sensor.project(X(sub, best), plane, cs[(sub[0]['family'], t)])
-            report['families'][f'{name}/{t}'] = {'example': sub[0]['text'], 'strict': strict,
-                                                 'centered': cen, 'shuffled_plane': ctrl,
-                                                 'points': [[float(v.real), float(v.imag), int(r['d'])]
-                                                            for v, r in zip(z, sub)]}
-    np.savez(os.path.join(args.out, 'plane.npz'), block=best, mu=plane['mu'], W=plane['W'],
-             shuffled_W=shuffled['W'], shuffled_mu=shuffled['mu'],
-             center_keys=np.array([f'{k[0]}/{k[1]}' for k in cs]),
-             centers=np.stack(list(cs.values())))
+        plane = sensor.fit(X(sets['train'], best), D(sets['train']))
+        shuffled = sensor.fit(X(sets['train'], best), D(sets['train']), np.random.default_rng(args.seed), True)
+        cs = centers(best)
+        rep = {'block': best, 'curve': curve, 'families': {}}
+        for name in ['test_direct', 'test_indirect']:
+            rows = sets[name]
+            for t in sorted({r['template'] for r in rows}):
+                sub = [r for r in rows if r['template'] == t]
+                strict = sensor.score(sensor.angles(X(sub, best), plane), D(sub))
+                cen = sensor.score(sensor.angles(X(sub, best), plane, cs[(sub[0]['family'], t)]), D(sub))
+                ctrl = sensor.score(sensor.angles(X(sub, best), shuffled, cs[(sub[0]['family'], t)]), D(sub))
+                z = sensor.project(X(sub, best), plane, cs[(sub[0]['family'], t)])
+                rep['families'][f'{name}/{t}'] = {'example': make(sub[0]['text'], sub[0]['obj']),
+                                                  'strict': strict, 'centered': cen, 'shuffled_plane': ctrl,
+                                                  'points': [[float(v.real), float(v.imag), int(r['d'])]
+                                                             for v, r in zip(z, sub)]}
+        report['positions'][pos] = rep
+        if pos == report['used']:
+            np.savez(os.path.join(args.out, 'plane.npz'), block=best, mu=plane['mu'], W=plane['W'],
+                     shuffled_W=shuffled['W'], shuffled_mu=shuffled['mu'], position=pos,
+                     center_keys=np.array([f'{k[0]}/{k[1]}' for k in cs]),
+                     centers=np.stack(list(cs.values())))
+        del H
     save(args.out, 'sensor.json', report)
     return report
 
@@ -100,14 +113,16 @@ def stage_sensor(model, tok, args):
 def load_plane(out):
     z = np.load(os.path.join(out, 'plane.npz'))
     centers = {str(k): v for k, v in zip(z['center_keys'], z['centers'])}
+    centers['position'] = str(z['position']) if 'position' in z else 'end'
     return (int(z['block']), {'mu': z['mu'], 'W': z['W']},
             {'mu': z['shuffled_mu'], 'W': z['shuffled_W']}, centers)
 
 
 def read_bearings(model, tok, args, scenes, plane, centers, block):
-    """scenes: list of (text, family, template). Returns compass phasors."""
-    H = qwen.hidden_last(model, tok, [s[0] for s in scenes], batch=args.batch, blocks=[block])[0]
-    C = np.stack([centers[f'{f}/{t}'] for _, f, t in scenes])
+    """scenes: list of (text, family, template, obj). Returns compass phasors."""
+    make = POSITIONS[centers['position']]
+    H = qwen.hidden_last(model, tok, [make(s[0], s[3]) for s in scenes], batch=args.batch, blocks=[block])[0]
+    C = np.stack([centers[f'{f}/{t}'] for _, f, t, _ in scenes])
     P = ((H - C) @ plane['W'])
     return P[:, 0] + 1j * P[:, 1]
 
@@ -122,14 +137,14 @@ def stage_openloop(model, tok, args):
                 turns = list(rng.choice(['left', 'right'], size=length))
                 words = ' '.join(f'Then you turn {t} by 90 degrees.' for t in turns)
                 q = (f'You are facing {DIRECTIONS[start]}. {words} Which compass direction are '
-                     f'you facing now? Answer with one word.')
+                     f'you facing now? Think briefly if you need to, then end with one line: Final: <direction>.')
                 ring = HeadingRing(heading=start * STEP)
                 for t in turns:
                     ring.turn(-np.pi / 2 if t == 'left' else np.pi / 2)
                 trials.append({'start': start, 'turns': turns, 'prompt': q,
                                'truth': index_of(ring.heading)})
     log(f'openloop: {len(trials)} replies')
-    answers = qwen.reply(model, tok, [t['prompt'] for t in trials], batch=args.batch)
+    answers = qwen.reply(model, tok, [t['prompt'] for t in trials], max_new_tokens=args.max_new_tokens, batch=args.batch)
     for t, a in zip(trials, answers):
         t['reply'] = a
         t['answer'] = qwen.parse_direction(a, DIRECTIONS)
@@ -163,11 +178,11 @@ def stage_ego(model, tok, args):
     log(f'ego: {len(rows)} scenes')
     prompts = [f'You are facing {DIRECTIONS[r["h"]]}. {r["text"]} To face the {r["obj"]}, '
                f'should you turn left, turn right, or keep going straight? '
-               f'Answer with one word: left, right or straight.' for r in rows]
-    replies = qwen.reply(model, tok, prompts, batch=args.batch)
-    zs = read_bearings(model, tok, args, [(r['text'], r['family'], r['template']) for r in rows],
+               f'Think briefly if you need to, then end with one line: Final: left, Final: right or Final: straight.' for r in rows]
+    replies = qwen.reply(model, tok, prompts, max_new_tokens=args.max_new_tokens, batch=args.batch)
+    zs = read_bearings(model, tok, args, [(r['text'], r['family'], r['template'], r['obj']) for r in rows],
                        plane, centers, block)
-    zc = read_bearings(model, tok, args, [(r['text'], r['family'], r['template']) for r in rows],
+    zc = read_bearings(model, tok, args, [(r['text'], r['family'], r['template'], r['obj']) for r in rows],
                        shuffled, centers, block)
     for r, rep, z, c in zip(rows, replies, zs, zc):
         ok = correct_actions(np.radians(r['ego_deg']))
@@ -221,15 +236,15 @@ def stage_episodes(model, tok, args):
             if arm == 'text':
                 prompts = [f'You are facing {DIRECTIONS[index_of(eps[i].heading_true)]}. {s[1]} '
                            f'To reach the {eps[i].obj}, should you turn left, turn right, or go '
-                           f'straight ahead? Answer with one word: left, right or straight.'
+                           f'straight ahead? Think briefly if you need to, then end with one line: Final: left, Final: right or Final: straight.'
                            for i, s in zip(live, scenes)]
-                acts = [qwen.parse_action(a) for a in qwen.reply(model, tok, prompts, batch=args.batch)]
+                acts = [qwen.parse_action(a) for a in qwen.reply(model, tok, prompts, max_new_tokens=args.max_new_tokens, batch=args.batch)]
             elif arm == 'oracle':
                 acts = [decide(egocentric(d * STEP, eps[i].heading_true)) for i, (d, _) in zip(live, scenes)]
             else:
                 p = shuffled if arm == 'ring_shuffled' else plane
                 zs = read_bearings(model, tok, args,
-                                   [(s[1], eps[i].family, eps[i].template) for i, s in zip(live, scenes)],
+                                   [(s[1], eps[i].family, eps[i].template, eps[i].obj) for i, s in zip(live, scenes)],
                                    p, centers, block)
                 if arm == 'sensor_no_ring':
                     # no integrator: treat the world bearing as if it were already egocentric
@@ -264,16 +279,19 @@ def write_summary(out):
     lines = ['MotorCircuitLLM2Claude - read, rotate, act', '']
     p = os.path.join(out, 'sensor.json')
     if os.path.exists(p):
-        s = json.load(open(p))
-        lines.append(f'SENSOR  compass plane at zero-based block {s["block"]} (chosen on validation, direct wording)')
-        lines.append('  8-way accuracy on held-out objects  strict / centred / shuffled-label plane')
-        for k, v in s['families'].items():
-            lines.append(f'  {k:16s} {v["strict"]["acc8"]:.2f} / {v["centered"]["acc8"]:.2f} / '
-                         f'{v["shuffled_plane"]["acc8"]:.2f}   err {v["centered"]["mean_err_deg"]:.0f} deg  '
-                         f'ordered {v["centered"]["ordered_steps"]}/8   "{v["example"]}"')
-        lines.append('  block curve (val acc8, indirect acc8 centred): ' + ' '.join(
-            f'{c["block"]}:{c["val_acc8"]:.2f}/{c["indirect_acc8_centered"]:.2f}' for c in s['curve']))
-        lines.append('')
+        allpos = json.load(open(p))
+        for pos, s in allpos['positions'].items():
+            used = ' - used downstream' if pos == allpos['used'] else ''
+            lines.append(f'SENSOR [{pos}{used}]  compass plane at zero-based block {s["block"]} '
+                         f'(chosen on validation, direct wording)')
+            lines.append('  8-way accuracy on held-out objects  strict / centred / shuffled-label plane')
+            for k, v in s['families'].items():
+                lines.append(f'  {k:16s} {v["strict"]["acc8"]:.2f} / {v["centered"]["acc8"]:.2f} / '
+                             f'{v["shuffled_plane"]["acc8"]:.2f}   err {v["centered"]["mean_err_deg"]:.0f} deg  '
+                             f'ordered {v["centered"]["ordered_steps"]}/8   "{v["example"]}"')
+            lines.append('  block curve (val acc8, indirect acc8 centred): ' + ' '.join(
+                f'{c["block"]}:{c["val_acc8"]:.2f}/{c["indirect_acc8_centered"]:.2f}' for c in s['curve']))
+            lines.append('')
     p = os.path.join(out, 'openloop.json')
     if os.path.exists(p):
         s = json.load(open(p))['by_length']
@@ -312,7 +330,7 @@ def main(argv=None):
     ap.add_argument('--model', default=qwen.MODEL)
     ap.add_argument('--revision', default=qwen.REVISION)
     ap.add_argument('--device', default='auto')
-    ap.add_argument('--out', default='results')
+    ap.add_argument('--out', default='results_v2')
     ap.add_argument('--batch', type=int, default=16)
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--stages', default='sensor,openloop,ego,episodes')
@@ -320,6 +338,7 @@ def main(argv=None):
     ap.add_argument('--max-steps', type=int, default=30)
     ap.add_argument('--ring-noise', type=float, default=0.0)
     ap.add_argument('--openloop-reps', type=int, default=3)
+    ap.add_argument('--max-new-tokens', type=int, default=96)
     ap.add_argument('--tiny', action='store_true', help='random tiny Qwen3, offline test only')
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)

@@ -86,6 +86,8 @@ class PipelineTests(unittest.TestCase):
         self.assertIsNone(qwen.parse_action('north'))
         self.assertEqual(qwen.parse_direction('Facing northeast now', DIRECTIONS), 1)
         self.assertEqual(qwen.parse_direction('west, then north', DIRECTIONS), 6)
+        self.assertEqual(qwen.parse_action('The piano is on my left, so...\nFinal: right'), 'right')
+        self.assertEqual(qwen.parse_direction('Facing east. Turn left.\nFinal: north', DIRECTIONS), 0)
 
 
 if __name__ == '__main__':

@@ -12,12 +12,13 @@ import matplotlib.pyplot as plt
 
 from ring import DIRECTIONS
 
-out = sys.argv[1] if len(sys.argv) > 1 else 'results'
+out = sys.argv[1] if len(sys.argv) > 1 else 'results_v2'
 COLORS = plt.cm.hsv(np.arange(8) / 8)
 
 p = os.path.join(out, 'sensor.json')
 if os.path.exists(p):
-    s = json.load(open(p))
+    allpos = json.load(open(p))
+    s = allpos['positions'][allpos['used']]
     fams = ['test_direct', 'test_indirect']
     fig, axes = plt.subplots(1, 2, figsize=(11, 5.4))
     for ax, fam in zip(axes, fams):
@@ -34,7 +35,7 @@ if os.path.exists(p):
         ax.set_title(f'{fam.replace("test_", "")} wording, held-out objects')
         ax.set_xlabel('east axis')
         ax.set_ylabel('north axis')
-    fig.suptitle(f'Qwen3-1.7B compass plane at block {s["block"]}')
+    fig.suptitle(f'Qwen3-1.7B compass plane at block {s["block"]} ({allpos["used"]} position)')
     fig.tight_layout()
     fig.savefig(os.path.join(out, 'circle.png'), dpi=130)
     print('wrote circle.png')

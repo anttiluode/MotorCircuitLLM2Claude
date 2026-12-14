@@ -80,9 +80,16 @@ ACTION_WORDS = [('straight', 'straight'), ('ahead', 'straight'), ('forward', 'st
                 ('left', 'left'), ('right', 'right')]
 
 
-def parse_action(text):
-    """First action word in the reply, or None."""
+def final_part(text):
+    """Text after the last 'final', or the whole reply when there is none."""
     low = text.lower()
+    i = low.rfind('final')
+    return low[i + 5:] if i >= 0 else low
+
+
+def parse_action(text):
+    """First action word after the last 'Final', else in the whole reply; or None."""
+    low = final_part(text)
     best = None
     for word, act in ACTION_WORDS:
         m = re.search(r'\b' + word + r'\b', low)
@@ -92,8 +99,8 @@ def parse_action(text):
 
 
 def parse_direction(text, names):
-    """First compass word in the reply (longest names matched first), or None."""
-    low = text.lower()
+    """First compass word after the last 'Final', else in the whole reply; or None."""
+    low = final_part(text)
     best = None
     for i, name in sorted(enumerate(names), key=lambda x: -len(x[1])):
         for m in re.finditer(r'\b' + name + r'\b', low):

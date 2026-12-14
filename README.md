@@ -30,15 +30,25 @@ python3.13 loop.py
 python3.13 plot.py
 ```
 
+Results go to `results_v2`.
 For less memory: `python3.13 loop.py --batch 4`. To repeat a single stage: `python3.13 loop.py --stages ego` (the `ego` and `episodes` stages need the `plane.npz` written by `sensor`). Then send back:
 
 ```powershell
-git add -f results/summary.txt results/*.json results/*.png
-git commit -m "Qwen3-1.7B run"
+git add -f results_v2/summary.txt results_v2/*.json results_v2/*.png
+git commit -m "Qwen3-1.7B run 2"
 git push
 ```
 
 The unit tests use a tiny randomly initialised Qwen3 and a word tokenizer. They check the plumbing only.
+
+## Run 1 (Dec 14, [results_v1](results_v1/summary.txt))
+
+* **The closed loop works on direct wording.** Plane + ring reached 15/22 targets, against 3/22 for Qwen answering in words (told its heading every step), 2/22 for the shuffled plane and 0/22 without the ring. Only 60% of the ring's individual steps were correct, yet most walks arrived: the loop corrects its own sensor errors on the next step. On single decisions the ring arm scored 310/384 against a shuffled-plane chance line of 174/384.
+* **The sensor was weaker than predicted, and the prediction was wrong.** Read at the last token of a plain sentence, the best plane sat at block 0 with validation accuracy 0.41, and depended heavily on wording (0.90 for "The well is to the north.", 0.27 for "Look north: there is the well."). Wording with no compass word was at chance (0.10-0.17, circle out of order), so the indirect episodes failed (2/10).
+* **Qwen in words is left-biased.** In the single-decision test it said left 398 times out of 768, and when the correct turn was right it got 15/288. Told one 90-degree turn, it named its starting heading 21/24 times, the same frozen compass MotorCircuitLLM2 measured.
+* **Two bugs on my side.** A 12-token reply budget cut off Qwen's step-by-step answers: 2-4 turn open-loop trials (23/24 unparsed each) and 220 text episode steps are invalid.
+
+Run 2 changes two things. The plane is also read at a **probe position**, `<sentence> So the <object> is to the`, where Qwen is about to name the direction, and that position drives the ring. Text replies get 96 tokens and are parsed from a closing `Final:` line.
 
 ## Stages
 
