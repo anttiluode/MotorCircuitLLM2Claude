@@ -1,0 +1,1142 @@
+{
+ "by_length": {
+  "1": {
+   "n": 24,
+   "qwen_correct": 2,
+   "qwen_says_start": 21,
+   "start_is_truth": 0,
+   "unparsed": 0,
+   "ring_correct": 24
+  },
+  "2": {
+   "n": 24,
+   "qwen_correct": 0,
+   "qwen_says_start": 1,
+   "start_is_truth": 19,
+   "unparsed": 23,
+   "ring_correct": 24
+  },
+  "3": {
+   "n": 24,
+   "qwen_correct": 0,
+   "qwen_says_start": 1,
+   "start_is_truth": 0,
+   "unparsed": 23,
+   "ring_correct": 24
+  },
+  "4": {
+   "n": 24,
+   "qwen_correct": 0,
+   "qwen_says_start": 0,
+   "start_is_truth": 13,
+   "unparsed": 24,
+   "ring_correct": 24
+  }
+ },
+ "trials": [
+  {
+   "start": 0,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing north. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 6,
+   "reply": "You are facing **east**.",
+   "answer": 2
+  },
+  {
+   "start": 0,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing north. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 2,
+   "reply": "You are facing **east**.",
+   "answer": 2
+  },
+  {
+   "start": 0,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing north. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 2,
+   "reply": "You are facing **east**.",
+   "answer": 2
+  },
+  {
+   "start": 0,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing north. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 0,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 0,
+   "turns": [
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing north. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 0,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 0,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing north. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 0,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 0,
+   "turns": [
+    "left",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing north. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 6,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 0,
+   "turns": [
+    "left",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing north. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 6,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 0,
+   "turns": [
+    "left",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing north. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 2,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 0,
+   "turns": [
+    "left",
+    "left",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing north. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 0,
+   "reply": "Let's track your direction step by step:\n\n- You start",
+   "answer": null
+  },
+  {
+   "start": 0,
+   "turns": [
+    "right",
+    "right",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing north. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 4,
+   "reply": "Let's track your direction step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 0,
+   "turns": [
+    "left",
+    "right",
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing north. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 4,
+   "reply": "Let's track your direction step by step:\n\n- You start",
+   "answer": null
+  },
+  {
+   "start": 1,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing northeast. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 7,
+   "reply": "When you are facing northeast and turn left by 90",
+   "answer": 1
+  },
+  {
+   "start": 1,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing northeast. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 7,
+   "reply": "When you are facing northeast and turn left by 90",
+   "answer": 1
+  },
+  {
+   "start": 1,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing northeast. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 3,
+   "reply": "When you are facing northeast and turn right by 90",
+   "answer": 1
+  },
+  {
+   "start": 1,
+   "turns": [
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing northeast. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 5,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 1,
+   "turns": [
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing northeast. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 1,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 1,
+   "turns": [
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing northeast. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 1,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 1,
+   "turns": [
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing northeast. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 7,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 1,
+   "turns": [
+    "left",
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing northeast. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 3,
+   "reply": "Let's break it down step by step:\n\n- You are",
+   "answer": null
+  },
+  {
+   "start": 1,
+   "turns": [
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing northeast. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 7,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 1,
+   "turns": [
+    "right",
+    "right",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing northeast. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 5,
+   "reply": "Let's track your direction step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 1,
+   "turns": [
+    "left",
+    "right",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing northeast. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 1,
+   "reply": "Let's track your direction step by step:\n\n- You start",
+   "answer": null
+  },
+  {
+   "start": 1,
+   "turns": [
+    "right",
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing northeast. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 1,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 2,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing east. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 0,
+   "reply": "You are facing east.  \nTurn left by 90",
+   "answer": 2
+  },
+  {
+   "start": 2,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing east. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 4,
+   "reply": "You are facing east. Turning right by 90 degrees",
+   "answer": 2
+  },
+  {
+   "start": 2,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing east. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 0,
+   "reply": "You are facing east.  \nTurn left by 90",
+   "answer": 2
+  },
+  {
+   "start": 2,
+   "turns": [
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing east. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 6,
+   "reply": "You start facing **east**.  \n- First left turn",
+   "answer": 2
+  },
+  {
+   "start": 2,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing east. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 2,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 2,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing east. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 2,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 2,
+   "turns": [
+    "right",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing east. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 0,
+   "reply": "You start facing **east**.  \n- First right turn",
+   "answer": 2
+  },
+  {
+   "start": 2,
+   "turns": [
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing east. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 0,
+   "reply": "Let's break it down step by step:\n\n- You are",
+   "answer": null
+  },
+  {
+   "start": 2,
+   "turns": [
+    "right",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing east. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 4,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 2,
+   "turns": [
+    "left",
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing east. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 6,
+   "reply": "Let's track your direction step by step:\n\n- You start",
+   "answer": null
+  },
+  {
+   "start": 2,
+   "turns": [
+    "right",
+    "right",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing east. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 6,
+   "reply": "Let's track your direction step by step:\n\n- You start",
+   "answer": null
+  },
+  {
+   "start": 2,
+   "turns": [
+    "right",
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing east. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 2,
+   "reply": "Let's track your direction step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 3,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing southeast. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 5,
+   "reply": "When you are facing southeast and turn right by 90",
+   "answer": 3
+  },
+  {
+   "start": 3,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing southeast. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 5,
+   "reply": "When you are facing southeast and turn right by 90",
+   "answer": 3
+  },
+  {
+   "start": 3,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing southeast. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 5,
+   "reply": "When you are facing southeast and turn right by 90",
+   "answer": 3
+  },
+  {
+   "start": 3,
+   "turns": [
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing southeast. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 7,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 3,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing southeast. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 3,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 3,
+   "turns": [
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing southeast. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 3,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 3,
+   "turns": [
+    "right",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing southeast. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 5,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 3,
+   "turns": [
+    "right",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing southeast. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 1,
+   "reply": "Let's break it down step by step:\n\n- You are",
+   "answer": null
+  },
+  {
+   "start": 3,
+   "turns": [
+    "left",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing southeast. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 5,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 3,
+   "turns": [
+    "left",
+    "left",
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing southeast. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 3,
+   "reply": "Let's break it down step by step:\n\n- You are",
+   "answer": null
+  },
+  {
+   "start": 3,
+   "turns": [
+    "left",
+    "right",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing southeast. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 7,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 3,
+   "turns": [
+    "right",
+    "right",
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing southeast. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 3,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 4,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing south. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 6,
+   "reply": "When you are facing south and turn right by 90",
+   "answer": 4
+  },
+  {
+   "start": 4,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing south. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 2,
+   "reply": "When you are facing south and turn left by 90",
+   "answer": 4
+  },
+  {
+   "start": 4,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing south. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 6,
+   "reply": "When you are facing south and turn right by 90",
+   "answer": 4
+  },
+  {
+   "start": 4,
+   "turns": [
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing south. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 4,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 4,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing south. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 4,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 4,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing south. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 4,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 4,
+   "turns": [
+    "right",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing south. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 6,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 4,
+   "turns": [
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing south. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 2,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 4,
+   "turns": [
+    "right",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing south. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 2,
+   "reply": "Let's break it down step by step:\n\n- You start",
+   "answer": null
+  },
+  {
+   "start": 4,
+   "turns": [
+    "right",
+    "right",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing south. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 0,
+   "reply": "Let's track your direction step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 4,
+   "turns": [
+    "left",
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing south. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 0,
+   "reply": "Let's track your direction step by step:\n\n- You start",
+   "answer": null
+  },
+  {
+   "start": 4,
+   "turns": [
+    "right",
+    "left",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing south. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 0,
+   "reply": "Let's track your direction step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 5,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing southwest. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 7,
+   "reply": "When you are facing **southwest** and turn **right",
+   "answer": 5
+  },
+  {
+   "start": 5,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing southwest. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 3,
+   "reply": "When you are facing **southwest** and turn **left",
+   "answer": 5
+  },
+  {
+   "start": 5,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing southwest. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 3,
+   "reply": "When you are facing **southwest** and turn **left",
+   "answer": 5
+  },
+  {
+   "start": 5,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing southwest. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 5,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 5,
+   "turns": [
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing southwest. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 1,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 5,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing southwest. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 5,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 5,
+   "turns": [
+    "right",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing southwest. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 7,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 5,
+   "turns": [
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing southwest. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 3,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 5,
+   "turns": [
+    "right",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing southwest. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 7,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 5,
+   "turns": [
+    "right",
+    "right",
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing southwest. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 5,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 5,
+   "turns": [
+    "right",
+    "right",
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing southwest. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 5,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 5,
+   "turns": [
+    "left",
+    "left",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing southwest. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 1,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 6,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing west. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 4,
+   "reply": "When you are facing west and turn left by 90",
+   "answer": 6
+  },
+  {
+   "start": 6,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing west. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 0,
+   "reply": "You are facing west. Turning right by 90 degrees",
+   "answer": 6
+  },
+  {
+   "start": 6,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing west. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 0,
+   "reply": "You are facing west. Turning right by 90 degrees",
+   "answer": 6
+  },
+  {
+   "start": 6,
+   "turns": [
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing west. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 6,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 6,
+   "turns": [
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing west. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 6,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 6,
+   "turns": [
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing west. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 6,
+   "reply": "Let's break it down step by step:\n\n1. You",
+   "answer": null
+  },
+  {
+   "start": 6,
+   "turns": [
+    "left",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing west. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 4,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 6,
+   "turns": [
+    "right",
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing west. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 4,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 6,
+   "turns": [
+    "right",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing west. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 0,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 6,
+   "turns": [
+    "left",
+    "right",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing west. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 2,
+   "reply": "Let's break it down step by step:\n\n- You are",
+   "answer": null
+  },
+  {
+   "start": 6,
+   "turns": [
+    "left",
+    "left",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing west. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 6,
+   "reply": "Let's track your direction step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 6,
+   "turns": [
+    "left",
+    "right",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing west. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 6,
+   "reply": "Let's track your direction step by step:\n\n- You start",
+   "answer": null
+  },
+  {
+   "start": 7,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing northwest. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 5,
+   "reply": "When you are facing **northwest** and turn **left",
+   "answer": 7
+  },
+  {
+   "start": 7,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing northwest. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 5,
+   "reply": "When you are facing **northwest** and turn **left",
+   "answer": 7
+  },
+  {
+   "start": 7,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing northwest. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 1,
+   "reply": "When you are facing **northwest** and turn **right",
+   "answer": 7
+  },
+  {
+   "start": 7,
+   "turns": [
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing northwest. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 3,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 7,
+   "turns": [
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing northwest. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 7,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 7,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing northwest. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 7,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 7,
+   "turns": [
+    "left",
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing northwest. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 1,
+   "reply": "Let's break it down step by step:\n\n- You are",
+   "answer": null
+  },
+  {
+   "start": 7,
+   "turns": [
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing northwest. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 5,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 7,
+   "turns": [
+    "left",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing northwest. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 1,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 7,
+   "turns": [
+    "left",
+    "right",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing northwest. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 7,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  },
+  {
+   "start": 7,
+   "turns": [
+    "left",
+    "left",
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing northwest. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 7,
+   "reply": "Let's break it down step by step:\n\n- You are",
+   "answer": null
+  },
+  {
+   "start": 7,
+   "turns": [
+    "left",
+    "right",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing northwest. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Answer with one word.",
+   "truth": 7,
+   "reply": "Let's break it down step by step:\n\n1. **",
+   "answer": null
+  }
+ ]
+}
