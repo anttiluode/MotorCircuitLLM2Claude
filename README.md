@@ -50,6 +50,22 @@ The unit tests use a tiny randomly initialised Qwen3 and a word tokenizer. They 
 
 Run 2 changes two things. The plane is also read at a **probe position**, `<sentence> So the <object> is to the`, where Qwen is about to name the direction, and that position drives the ring. Text replies get 96 tokens and are parsed from a closing `Final:` line.
 
+## Run 4 · think, then read
+
+Wording with no compass word ("toward the sunrise") reads only coarsely at the probe, because at that point Qwen has not worked out what the cue means. Run 4 lets Qwen say one sentence first ("Where is the well? Reply with one short sentence."), then reads the plane at `So the well is to the` placed **after Qwen's own words**. Qwen's words supply what it knows about the world; the plane, not its words, supplies the answer, and the ring still does every turn.
+
+It reuses the run-3 plane, so only the new stage runs:
+
+```powershell
+git pull --ff-only
+python3.13 loop.py --out results_v3 --stages think
+git add -f results_v3/summary.txt results_v3/think.json results_v3/think_episodes.json
+git commit -m "Qwen3-1.7B run 4 think"
+git push
+```
+
+It reports, per wording: plane accuracy after thinking; how often Qwen's own sentence names the right compass word (if the plane only matches that, the plane adds nothing beyond reading its words); and walks for `ring` against `ring_think` on the same 32 episodes. Centring uses the same label-free validation means, recomputed with thoughts.
+
 ## Result (run 3, Dec 14, [results_v3](results_v3/summary.txt))
 
 | Walk to the target, 32 episodes | Direct wording | No compass word | All |

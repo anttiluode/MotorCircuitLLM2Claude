@@ -79,6 +79,10 @@ class PipelineTests(unittest.TestCase):
             for f in ['sensor.json', 'openloop.json', 'ego.json', 'episodes.json',
                       'summary.txt', 'plane.npz']:
                 self.assertTrue(os.path.exists(os.path.join(out, f)), f)
+            loop.main(['--tiny', '--out', out, '--stages', 'think', '--episodes', '3', '--max-steps', '4',
+                       '--think-tokens', '6', '--batch', '32'])
+            for f in ['think.json', 'think.npz', 'think_episodes.json']:
+                self.assertTrue(os.path.exists(os.path.join(out, f)), f)
 
     def test_parsers(self):
         self.assertEqual(qwen.parse_action('You should turn Left.'), 'left')

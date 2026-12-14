@@ -232,10 +232,11 @@ def stage_ego(model, tok, args):
 ARMS = ['oracle', 'ring', 'ring_noisy', 'ring_shuffled', 'sensor_no_ring', 'text']
 
 
-def stage_episodes(model, tok, args):
+def stage_episodes(model, tok, args, arms=ARMS, fname='episodes.json'):
     block, plane, shuffled, centers = load_plane(args.out)
+    tcenters = load_think(args.out) if 'ring_think' in arms else None
     results = {}
-    for arm in ARMS:
+    for arm in arms:
         test = split_objects(args.seed)['test']  # objects never used to fit the plane
         eps = [Episode(np.random.default_rng(args.seed * 1000 + i), args.max_steps, test)
                for i in range(args.episodes)]
@@ -259,6 +260,12 @@ def stage_episodes(model, tok, args):
                 acts = [qwen.parse_action(a) for a in qwen.reply(model, tok, prompts, max_new_tokens=args.max_new_tokens, batch=args.batch)]
             elif arm == 'oracle':
                 acts = [decide(egocentric(d * STEP, eps[i].heading_true)) for i, (d, _) in zip(live, scenes)]
+            elif arm == 'ring_think':
+                thoughts, combined = think_texts(model, tok, args, [(s[1], eps[i].obj) for i, s in zip(live, scenes)])
+                H = qwen.hidden_last(model, tok, combined, batch=args.batch, blocks=[block])[0]
+                C = np.stack([tcenters[f'{eps[i].family}/{eps[i].template}'] for i in live])
+                P = (H - C) @ plane['W']
+                acts = [decide(egocentric(complex(x, y), rings[i].z)) for i, (x, y) in zip(live, P)]
             else:
                 p = shuffled if arm == 'ring_shuffled' else plane
                 zs = read_bearings(model, tok, args,
@@ -272,6 +279,8 @@ def stage_episodes(model, tok, args):
             for i, (d, text), a in zip(live, scenes, acts):
                 truth = correct_actions(wrap(d * STEP - eps[i].heading_true))
                 records[i].append({'scene': text, 'action': a, 'ok': a in truth})
+                if arm == 'ring_think':
+                    records[i][-1]['thought'] = thoughts[live.index(i)]
                 eps[i].act(a if a else 'stay')
                 if a == 'left':
                     rings[i].turn(-STEP)
@@ -288,8 +297,74 @@ def stage_episodes(model, tok, args):
                           'family': e.family, 'success': e.success, 'steps': rec}
                          for e, rec in zip(eps, records)]}
         log(f'episodes {arm}: {results[arm]["success"]}/{len(eps)} reached')
-    save(args.out, 'episodes.json', results)
+    save(args.out, fname, results)
     return {k: {kk: v for kk, v in r.items() if kk != 'episodes'} for k, r in results.items()}
+
+
+# ---------------------------------------------------------------- think
+def clean(reply):
+    line = next((x for x in reply.strip().splitlines() if x.strip()), '')
+    line = line.replace('*', '').strip()[:200]
+    return line if line.endswith(('.', '!', '?')) else line + '.'
+
+
+def think_texts(model, tok, args, scenes):
+    """scenes: list of (sentence, obj). Qwen says one sentence about where the object
+    is; the plane is then read at the probe placed after Qwen's own words."""
+    prompts = [f'{t} Where is the {o}? Reply with one short sentence.' for t, o in scenes]
+    replies = qwen.reply(model, tok, prompts, max_new_tokens=args.think_tokens, batch=args.batch)
+    thoughts = [clean(r) for r in replies]
+    combined = [f'{t} {th} So the {o} is to the' for (t, o), th in zip(scenes, thoughts)]
+    return thoughts, combined
+
+
+def load_think(out):
+    z = np.load(os.path.join(out, 'think.npz'))
+    return {str(k): v for k, v in zip(z['center_keys'], z['centers'])}
+
+
+def stage_think(model, tok, args):
+    block, plane, shuffled, centers = load_plane(args.out)
+    split = split_objects(args.seed)
+    sets = {'calib': sensor_set(split['val'], ['direct', 'indirect']),
+            'test_direct': sensor_set(split['test'], ['direct']),
+            'test_indirect': sensor_set(split['test'], ['indirect'])}
+    keys = sorted({(r['text'], r['obj']) for rows in sets.values() for r in rows})
+    log(f'think: {len(keys)} scenes, one reply each, plane at block {block}')
+    thoughts, combined = think_texts(model, tok, args, keys)
+    H = qwen.hidden_last(model, tok, combined, batch=args.batch, blocks=[block])[0]
+    at = {k: i for i, k in enumerate(keys)}
+
+    def X(rows):
+        return H[[at[(r['text'], r['obj'])] for r in rows]]
+
+    tc = {}
+    for fam, ts in FAMILIES.items():
+        for t in range(len(ts)):
+            rows = [r for r in sets['calib'] if r['family'] == fam and r['template'] == t]
+            tc[f'{fam}/{t}'] = X(rows).mean(0)
+    np.savez(os.path.join(args.out, 'think.npz'), center_keys=np.array(list(tc)),
+             centers=np.stack(list(tc.values())))
+    report = {'block': block, 'families': {}}
+    for name in ['test_direct', 'test_indirect']:
+        rows = sets[name]
+        for t in sorted({r['template'] for r in rows}):
+            sub = [r for r in rows if r['template'] == t]
+            d = np.array([r['d'] for r in sub])
+            th = [thoughts[at[(r['text'], r['obj'])]] for r in sub]
+            words = [qwen.parse_direction(x, DIRECTIONS) for x in th]
+            cen = sensor.score(sensor.angles(X(sub), plane, tc[f'{sub[0]["family"]}/{t}']), d)
+            strict = sensor.score(sensor.angles(X(sub), plane), d)
+            report['families'][f'{name}/{t}'] = {
+                'strict': strict, 'centered': cen,
+                'thought_word_correct': int(sum(w == k for w, k in zip(words, d))),
+                'thought_no_compass_word': int(sum(w is None for w in words)), 'n': len(sub),
+                'examples': [{'scene': r['text'], 'thought': x, 'truth': DIRECTIONS[r['d']]}
+                             for r, x in list(zip(sub, th))[:8]]}
+    save(args.out, 'think.json', report)
+    log('think: walking with ring vs ring_think')
+    stage_episodes(model, tok, args, arms=['ring', 'ring_think'], fname='think_episodes.json')
+    return report
 
 
 # ---------------------------------------------------------------- summary
@@ -339,6 +414,26 @@ def write_summary(out):
             lines.append(f'  {arm:15s} reached {v["success"]}/{v["n"]}  step decisions ok '
                          f'{v["step_decisions_ok"]}/{v["step_decisions"]}  unparsed {v["unparsed"]}  '
                          f'mean final distance {v["mean_final_distance"]:.2f}')
+    p = os.path.join(out, 'think.json')
+    if os.path.exists(p):
+        s = json.load(open(p))
+        lines.append('')
+        lines.append(f'THINK  Qwen says one sentence first, then the plane is read after it (block {s["block"]})')
+        lines.append('  8-way accuracy  plane strict / plane centred  |  compass word in its sentence correct / none')
+        for k, v in s['families'].items():
+            lines.append(f'  {k:16s} {v["strict"]["acc8"]:.2f} / {v["centered"]["acc8"]:.2f}   err '
+                         f'{v["centered"]["mean_err_deg"]:.0f} deg  ordered {v["centered"]["ordered_steps"]}/8  |  '
+                         f'{v["thought_word_correct"]}/{v["n"]}  none {v["thought_no_compass_word"]}   '
+                         f'e.g. "{v["examples"][0]["thought"]}"')
+    p = os.path.join(out, 'think_episodes.json')
+    if os.path.exists(p):
+        s = json.load(open(p))
+        lines.append('  walks:')
+        for arm, v in s.items():
+            fam = {f: (sum(e['success'] for e in v['episodes'] if e['family'] == f),
+                       sum(e['family'] == f for e in v['episodes'])) for f in FAMILIES}
+            lines.append(f'  {arm:12s} reached {v["success"]}/{v["n"]}  ' +
+                         '  '.join(f'{f} {a}/{b}' for f, (a, b) in fam.items()))
     txt = '\n'.join(lines) + '\n'
     open(os.path.join(out, 'summary.txt'), 'w').write(txt)
     return txt
@@ -359,6 +454,7 @@ def main(argv=None):
     ap.add_argument('--noisy-ring', type=float, default=0.1, help='bump noise for the ring_noisy arm')
     ap.add_argument('--openloop-reps', type=int, default=3)
     ap.add_argument('--max-new-tokens', type=int, default=96)
+    ap.add_argument('--think-tokens', type=int, default=48)
     ap.add_argument('--tiny', action='store_true', help='random tiny Qwen3, offline test only')
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
@@ -369,7 +465,7 @@ def main(argv=None):
     log(f'model ready on {next(model.parameters()).device}')
     for st in args.stages.split(','):
         {'sensor': stage_sensor, 'openloop': stage_openloop,
-         'ego': stage_ego, 'episodes': stage_episodes}[st](model, tok, args)
+         'ego': stage_ego, 'episodes': stage_episodes, 'think': stage_think}[st](model, tok, args)
         print(write_summary(args.out), flush=True)
 
 
@@ -377,6 +473,7 @@ def tiny_vocab():
     from world import CUES, INDIRECT, DIRECT
     words = ['you are facing then turn by 90 degrees which compass direction now answer with one word',
              'to face the should left right or keep going straight reach ahead , . : ?',
+             'where reply short sentence so final " these words of',
              ' '.join(OBJECTS), ' '.join(DIRECTIONS), ' '.join(CUES.values()),
              ' '.join(DIRECT + INDIRECT).replace('{obj}', '').replace('{d}', '').replace('{cue}', '')]
     return words
