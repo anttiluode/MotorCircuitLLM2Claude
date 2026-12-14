@@ -50,6 +50,27 @@ The unit tests use a tiny randomly initialised Qwen3 and a word tokenizer. They 
 
 Run 2 changes two things. The plane is also read at a **probe position**, `<sentence> So the <object> is to the`, where Qwen is about to name the direction, and that position drives the ring. Text replies get 96 tokens and are parsed from a closing `Final:` line.
 
+## Result (run 3, Dec 14, [results_v3](results_v3/summary.txt))
+
+| Walk to the target, 32 episodes | Direct wording | No compass word | All |
+|---|---|---|---|
+| oracle | 22/22 | 10/10 | 32/32 |
+| **Qwen's plane + ring** | **22/22** | 3/10 | **25/32** |
+| Qwen's plane + noisy ring (10% bump noise per turn) | 22/22 | 2/10 | 24/32 |
+| Qwen in words, told its true heading every step | 9/22 | 2/10 | 11/32 |
+| shuffled-label plane + ring | | | 1/32 |
+| Qwen's plane, no ring | | | 0/32 |
+
+Single decisions (768 scenes, held-out objects): plane + ring 616, Qwen in words 421, shuffled-plane chance line 268. On compass wording alone: 377/384 against 231/384.
+
+**Qwen in words still mirrors.** With the options now listed in random order, it picks the first-listed one only 188/768 times, so it is not copying. It is right on 195/288 scenes where the correct turn is left and 90/288 where it is right; of its 198 mistakes on right turns, 185 are "left". Its reasoning often states the geometry and then inverts it: "the gap between the sunrise and midday sun is to your right … you need to turn **left**". That is the same split MotorCircuitLLM2 found: the side is known, the action sign is wrong.
+
+**Open loop** (identical to run 2, greedy): 5, 0, 3, 2 of 24 correct after 1-4 spoken turns, at or below the 6/24 of guessing. The ring is exact.
+
+**The noisy ring holds** its heading well enough to lose only one walk.
+
+**What this establishes.** Frozen Qwen3-1.7B is a good world-frame direction sensor when it is read at block ~24 at the moment it is about to name the direction (0.90-1.00 on held-out objects, 8-12 degrees error). It is a poor turner. Splitting the job, with Qwen reading and a ring rotating, takes walks on compass wording from 9/22 to 22/22 with no training of Qwen at all, only a 2-column linear readout fitted on 384 sentences. Wording with no compass word is the open problem: the plane reads it only coarsely (0.19-0.27).
+
 ## Run 2 (Dec 14, [results_v2](results_v2/summary.txt))
 
 * **The probe position fixed the sensor.** Read at `… So the well is to the`, the plane peaks at block 24 with held-out accuracy 0.90-1.00 on every compass-word template, all 8 directions in order, mean error 8-12 degrees. Strict and centred scores now agree, so the template offsets that broke run 1 are gone. The direction is gathered late: validation accuracy is 0.2-0.35 through block 18, then 0.54, 0.65, 0.84, 0.96 at blocks 19-22.
