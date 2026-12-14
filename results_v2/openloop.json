@@ -1,0 +1,1142 @@
+{
+ "by_length": {
+  "1": {
+   "n": 24,
+   "qwen_correct": 5,
+   "qwen_says_start": 0,
+   "start_is_truth": 0,
+   "unparsed": 0,
+   "ring_correct": 24
+  },
+  "2": {
+   "n": 24,
+   "qwen_correct": 0,
+   "qwen_says_start": 0,
+   "start_is_truth": 19,
+   "unparsed": 0,
+   "ring_correct": 24
+  },
+  "3": {
+   "n": 24,
+   "qwen_correct": 3,
+   "qwen_says_start": 0,
+   "start_is_truth": 0,
+   "unparsed": 0,
+   "ring_correct": 24
+  },
+  "4": {
+   "n": 24,
+   "qwen_correct": 2,
+   "qwen_says_start": 3,
+   "start_is_truth": 13,
+   "unparsed": 0,
+   "ring_correct": 24
+  }
+ },
+ "trials": [
+  {
+   "start": 0,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing north. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 6,
+   "reply": "Final: East",
+   "answer": 2
+  },
+  {
+   "start": 0,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing north. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 2,
+   "reply": "Final: East",
+   "answer": 2
+  },
+  {
+   "start": 0,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing north. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 2,
+   "reply": "Final: East",
+   "answer": 2
+  },
+  {
+   "start": 0,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing north. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 0,
+   "reply": "Final: East",
+   "answer": 2
+  },
+  {
+   "start": 0,
+   "turns": [
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing north. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 0,
+   "reply": "Final: East",
+   "answer": 2
+  },
+  {
+   "start": 0,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing north. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 0,
+   "reply": "Final: East",
+   "answer": 2
+  },
+  {
+   "start": 0,
+   "turns": [
+    "left",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing north. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 6,
+   "reply": "You start facing north.  \n- Turn left by 90 degrees: now facing west.  \n- Turn right by 90 degrees: now facing south.  \n- Turn left by 90 degrees: now facing east.  \n\nFinal: <east>",
+   "answer": 2
+  },
+  {
+   "start": 0,
+   "turns": [
+    "left",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing north. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 6,
+   "reply": "You start facing north.  \n- Turn left by 90 degrees: now facing west.  \n- Turn right by 90 degrees: now facing south.  \n- Turn left by 90 degrees: now facing east.  \n\nFinal: <east>",
+   "answer": 2
+  },
+  {
+   "start": 0,
+   "turns": [
+    "left",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing north. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 2,
+   "reply": "You start facing north.  \n- Turn left by 90 degrees: now facing west.  \n- Turn right by 90 degrees: now facing south.  \n- Turn right by 90 degrees: now facing east.  \n\nFinal: <east>",
+   "answer": 2
+  },
+  {
+   "start": 0,
+   "turns": [
+    "left",
+    "left",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing north. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 0,
+   "reply": "You start facing north.  \n- First left 90\u00b0: facing east.  \n- Second left 90\u00b0: facing south.  \n- Third right 90\u00b0: facing east.  \n- Fourth right 90\u00b0: facing south.  \n\nFinal: <south>",
+   "answer": 4
+  },
+  {
+   "start": 0,
+   "turns": [
+    "right",
+    "right",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing north. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 4,
+   "reply": "You start facing north.  \n- First right turn: face east.  \n- Second right turn: face south.  \n- Third right turn: face west.  \n- Fourth left turn: face north.  \n\nFinal: North",
+   "answer": 0
+  },
+  {
+   "start": 0,
+   "turns": [
+    "left",
+    "right",
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing north. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 4,
+   "reply": "You start facing north.  \n- Turn left by 90\u00b0: now facing west.  \n- Turn right by 90\u00b0: now facing south.  \n- Turn left by 90\u00b0: now facing east.  \n- Turn left by 90\u00b0: now facing north.  \n\nFinal: <north>",
+   "answer": 0
+  },
+  {
+   "start": 1,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing northeast. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 7,
+   "reply": "Final: North.",
+   "answer": 0
+  },
+  {
+   "start": 1,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing northeast. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 7,
+   "reply": "Final: North.",
+   "answer": 0
+  },
+  {
+   "start": 1,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing northeast. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 3,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 1,
+   "turns": [
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing northeast. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 5,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 1,
+   "turns": [
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing northeast. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 1,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 1,
+   "turns": [
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing northeast. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 1,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 1,
+   "turns": [
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing northeast. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 7,
+   "reply": "You start facing northeast.  \n- Left 90\u00b0: faces east.  \n- Left 90\u00b0: faces south.  \n- Right 90\u00b0: faces west.  \n\nFinal: <west>",
+   "answer": 6
+  },
+  {
+   "start": 1,
+   "turns": [
+    "left",
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing northeast. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 3,
+   "reply": "You start facing northeast. Turning left by 90 degrees each time changes your direction:\n\n- Northeast \u2192 East\n- East \u2192 South\n- South \u2192 West\n- West \u2192 North\n\nFinal: North",
+   "answer": 0
+  },
+  {
+   "start": 1,
+   "turns": [
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing northeast. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 7,
+   "reply": "You start facing northeast.  \n- Left 90\u00b0: faces east.  \n- Left 90\u00b0: faces south.  \n- Right 90\u00b0: faces west.  \n\nFinal: <west>",
+   "answer": 6
+  },
+  {
+   "start": 1,
+   "turns": [
+    "right",
+    "right",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing northeast. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 5,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 1,
+   "turns": [
+    "left",
+    "right",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing northeast. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 1,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 1,
+   "turns": [
+    "right",
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing northeast. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 1,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 2,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing east. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 0,
+   "reply": "Final: south",
+   "answer": 4
+  },
+  {
+   "start": 2,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing east. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 4,
+   "reply": "Final: south",
+   "answer": 4
+  },
+  {
+   "start": 2,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing east. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 0,
+   "reply": "Final: south",
+   "answer": 4
+  },
+  {
+   "start": 2,
+   "turns": [
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing east. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 6,
+   "reply": "Final: south",
+   "answer": 4
+  },
+  {
+   "start": 2,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing east. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 2,
+   "reply": "Final: south",
+   "answer": 4
+  },
+  {
+   "start": 2,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing east. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 2,
+   "reply": "Final: south",
+   "answer": 4
+  },
+  {
+   "start": 2,
+   "turns": [
+    "right",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing east. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 0,
+   "reply": "You start facing east.  \n- First right turn: south  \n- Second right turn: west  \n- Third right turn: north  \n\nFinal: <north>",
+   "answer": 0
+  },
+  {
+   "start": 2,
+   "turns": [
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing east. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 0,
+   "reply": "You start facing east.  \n- First left turn: south  \n- Second left turn: west  \n- Third right turn: south  \n\nFinal: <south>",
+   "answer": 4
+  },
+  {
+   "start": 2,
+   "turns": [
+    "right",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing east. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 4,
+   "reply": "You start facing east.  \n- First right turn: south.  \n- Second right turn: west.  \n- Third left turn: north.  \n\nFinal: <north>",
+   "answer": 0
+  },
+  {
+   "start": 2,
+   "turns": [
+    "left",
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing east. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 6,
+   "reply": "You start facing east.  \n- First left 90\u00b0: south  \n- Second left 90\u00b0: west  \n- Third left 90\u00b0: north  \n- Fourth right 90\u00b0: north  \n\nFinal: North",
+   "answer": 0
+  },
+  {
+   "start": 2,
+   "turns": [
+    "right",
+    "right",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing east. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 6,
+   "reply": "Final: south",
+   "answer": 4
+  },
+  {
+   "start": 2,
+   "turns": [
+    "right",
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing east. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 2,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 3,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing southeast. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 5,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 3,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing southeast. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 5,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 3,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing southeast. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 5,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 3,
+   "turns": [
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing southeast. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 7,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 3,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing southeast. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 3,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 3,
+   "turns": [
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing southeast. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 3,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 3,
+   "turns": [
+    "right",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing southeast. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 5,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 3,
+   "turns": [
+    "right",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing southeast. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 1,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 3,
+   "turns": [
+    "left",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing southeast. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 5,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 3,
+   "turns": [
+    "left",
+    "left",
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing southeast. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 3,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 3,
+   "turns": [
+    "left",
+    "right",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing southeast. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 7,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 3,
+   "turns": [
+    "right",
+    "right",
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing southeast. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 3,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 4,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing south. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 6,
+   "reply": "Final: East",
+   "answer": 2
+  },
+  {
+   "start": 4,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing south. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 2,
+   "reply": "Final: East",
+   "answer": 2
+  },
+  {
+   "start": 4,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing south. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 6,
+   "reply": "Final: East",
+   "answer": 2
+  },
+  {
+   "start": 4,
+   "turns": [
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing south. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 4,
+   "reply": "Final: East",
+   "answer": 2
+  },
+  {
+   "start": 4,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing south. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 4,
+   "reply": "Final: East",
+   "answer": 2
+  },
+  {
+   "start": 4,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing south. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 4,
+   "reply": "Final: East",
+   "answer": 2
+  },
+  {
+   "start": 4,
+   "turns": [
+    "right",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing south. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 6,
+   "reply": "You start facing south.  \n- First right turn: face east.  \n- Second right turn: face north.  \n- Third left turn: face north.  \n\nFinal: <north>",
+   "answer": 0
+  },
+  {
+   "start": 4,
+   "turns": [
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing south. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 2,
+   "reply": "You start facing south.  \n- First left turn: face west.  \n- Second left turn: face north.  \n- Third right turn: face north.  \n\nFinal: <north>",
+   "answer": 0
+  },
+  {
+   "start": 4,
+   "turns": [
+    "right",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing south. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 2,
+   "reply": "You start facing south.  \n- First right turn: face east.  \n- Second right turn: face north.  \n- Third right turn: face west.  \n\nFinal: <west>",
+   "answer": 6
+  },
+  {
+   "start": 4,
+   "turns": [
+    "right",
+    "right",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing south. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 0,
+   "reply": "You start facing south.  \n- First right turn: face east.  \n- Second right turn: face north.  \n- Third right turn: face west.  \n- Fourth left turn: face north.  \n\nFinal: <north>",
+   "answer": 0
+  },
+  {
+   "start": 4,
+   "turns": [
+    "left",
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing south. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 0,
+   "reply": "You start facing south.  \n- First left 90\u00b0: face west.  \n- Second left 90\u00b0: face north.  \n- Third left 90\u00b0: face east.  \n- Fourth right 90\u00b0: face north.  \n\nFinal: North",
+   "answer": 0
+  },
+  {
+   "start": 4,
+   "turns": [
+    "right",
+    "left",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing south. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 0,
+   "reply": "You start facing south.  \n- Turn right by 90 degrees: now facing east.  \n- Turn left by 90 degrees: now facing north.  \n- Turn right by 90 degrees: now facing east.  \n- Turn right by 90 degrees: now facing south.  \n\nFinal: <south>",
+   "answer": 4
+  },
+  {
+   "start": 5,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing southwest. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 7,
+   "reply": "Final: South.",
+   "answer": 4
+  },
+  {
+   "start": 5,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing southwest. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 3,
+   "reply": "Final: South.",
+   "answer": 4
+  },
+  {
+   "start": 5,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing southwest. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 3,
+   "reply": "Final: South.",
+   "answer": 4
+  },
+  {
+   "start": 5,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing southwest. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 5,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 5,
+   "turns": [
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing southwest. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 1,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 5,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing southwest. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 5,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 5,
+   "turns": [
+    "right",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing southwest. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 7,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 5,
+   "turns": [
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing southwest. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 3,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 5,
+   "turns": [
+    "right",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing southwest. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 7,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 5,
+   "turns": [
+    "right",
+    "right",
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing southwest. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 5,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 5,
+   "turns": [
+    "right",
+    "right",
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing southwest. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 5,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 5,
+   "turns": [
+    "left",
+    "left",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing southwest. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 1,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 6,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing west. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 4,
+   "reply": "Final: south",
+   "answer": 4
+  },
+  {
+   "start": 6,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing west. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 0,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 6,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing west. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 0,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 6,
+   "turns": [
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing west. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 6,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 6,
+   "turns": [
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing west. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 6,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 6,
+   "turns": [
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing west. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 6,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 6,
+   "turns": [
+    "left",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing west. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 4,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 6,
+   "turns": [
+    "right",
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing west. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 4,
+   "reply": "You start facing west.  \n- Turn right by 90 degrees: now facing south.  \n- Turn left by 90 degrees: now facing east.  \n- Turn left by 90 degrees: now facing north.  \n\nFinal: <north>",
+   "answer": 0
+  },
+  {
+   "start": 6,
+   "turns": [
+    "right",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing west. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 0,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 6,
+   "turns": [
+    "left",
+    "right",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing west. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 2,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 6,
+   "turns": [
+    "left",
+    "left",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing west. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 6,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 6,
+   "turns": [
+    "left",
+    "right",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing west. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 6,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 7,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing northwest. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 5,
+   "reply": "Final: North.",
+   "answer": 0
+  },
+  {
+   "start": 7,
+   "turns": [
+    "left"
+   ],
+   "prompt": "You are facing northwest. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 5,
+   "reply": "Final: North.",
+   "answer": 0
+  },
+  {
+   "start": 7,
+   "turns": [
+    "right"
+   ],
+   "prompt": "You are facing northwest. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 1,
+   "reply": "Final: North.",
+   "answer": 0
+  },
+  {
+   "start": 7,
+   "turns": [
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing northwest. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 3,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 7,
+   "turns": [
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing northwest. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 7,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 7,
+   "turns": [
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing northwest. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 7,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 7,
+   "turns": [
+    "left",
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing northwest. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 1,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 7,
+   "turns": [
+    "left",
+    "left",
+    "right"
+   ],
+   "prompt": "You are facing northwest. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 5,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 7,
+   "turns": [
+    "left",
+    "right",
+    "right"
+   ],
+   "prompt": "You are facing northwest. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 1,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 7,
+   "turns": [
+    "left",
+    "right",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing northwest. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 7,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 7,
+   "turns": [
+    "left",
+    "left",
+    "left",
+    "left"
+   ],
+   "prompt": "You are facing northwest. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 7,
+   "reply": "Final: South",
+   "answer": 4
+  },
+  {
+   "start": 7,
+   "turns": [
+    "left",
+    "right",
+    "right",
+    "left"
+   ],
+   "prompt": "You are facing northwest. Then you turn left by 90 degrees. Then you turn right by 90 degrees. Then you turn right by 90 degrees. Then you turn left by 90 degrees. Which compass direction are you facing now? Think briefly if you need to, then end with one line: Final: <direction>.",
+   "truth": 7,
+   "reply": "Final: South",
+   "answer": 4
+  }
+ ]
+}

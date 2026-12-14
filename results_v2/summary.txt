@@ -1,0 +1,42 @@
+MotorCircuitLLM2Claude - read, rotate, act
+
+SENSOR [end]  compass plane at zero-based block 0 (chosen on validation, direct wording)
+  8-way accuracy on held-out objects  strict / centred / shuffled-label plane
+  test_direct/0    0.73 / 0.90 / 0.15   err 10 deg  ordered 8/8   "The well is to the north."
+  test_direct/1    0.17 / 0.44 / 0.12   err 44 deg  ordered 6/8   "Far to the north stands a well."
+  test_direct/2    0.69 / 0.54 / 0.12   err 23 deg  ordered 7/8   "A well waits north of here."
+  test_direct/3    0.12 / 0.27 / 0.06   err 52 deg  ordered 7/8   "Look north: there is the well."
+  test_indirect/0  0.10 / 0.10 / 0.21   err 101 deg  ordered 0/8   "The well is toward the pole star."
+  test_indirect/1  0.10 / 0.17 / 0.02   err 94 deg  ordered 3/8   "The well lies in the direction of the pole star."
+  test_indirect/2  0.15 / 0.17 / 0.10   err 89 deg  ordered 1/8   "Face the pole star and you face the well."
+  block curve (val acc8, indirect acc8 centred): 0:0.41/0.15 1:0.40/0.13 2:0.36/0.03 3:0.37/0.15 4:0.29/0.18 5:0.35/0.18 6:0.35/0.12 7:0.33/0.15 8:0.33/0.14 9:0.34/0.10 10:0.35/0.08 11:0.33/0.08 12:0.33/0.08 13:0.24/0.06 14:0.26/0.10 15:0.22/0.09 16:0.21/0.12 17:0.20/0.10 18:0.17/0.12 19:0.18/0.13 20:0.18/0.14 21:0.19/0.08 22:0.20/0.14 23:0.21/0.12 24:0.28/0.12 25:0.38/0.15 26:0.36/0.10 27:0.24/0.12
+
+SENSOR [probe - used downstream]  compass plane at zero-based block 24 (chosen on validation, direct wording)
+  8-way accuracy on held-out objects  strict / centred / shuffled-label plane
+  test_direct/0    0.90 / 0.92 / 0.15   err 12 deg  ordered 8/8   "The well is to the north. So the well is to the"
+  test_direct/1    0.90 / 0.98 / 0.12   err 8 deg  ordered 8/8   "Far to the north stands a well. So the well is to the"
+  test_direct/2    1.00 / 1.00 / 0.06   err 8 deg  ordered 8/8   "A well waits north of here. So the well is to the"
+  test_direct/3    0.98 / 0.92 / 0.00   err 9 deg  ordered 8/8   "Look north: there is the well. So the well is to the"
+  test_indirect/0  0.19 / 0.25 / 0.04   err 63 deg  ordered 4/8   "The well is toward the pole star. So the well is to the"
+  test_indirect/1  0.27 / 0.27 / 0.10   err 62 deg  ordered 2/8   "The well lies in the direction of the pole star. So the well is to the"
+  test_indirect/2  0.27 / 0.27 / 0.02   err 63 deg  ordered 4/8   "Face the pole star and you face the well. So the well is to the"
+  block curve (val acc8, indirect acc8 centred): 0:0.24/0.12 1:0.29/0.12 2:0.23/0.09 3:0.29/0.18 4:0.34/0.18 5:0.18/0.06 6:0.28/0.12 7:0.22/0.12 8:0.19/0.08 9:0.21/0.10 10:0.26/0.09 11:0.20/0.09 12:0.24/0.10 13:0.32/0.12 14:0.27/0.12 15:0.27/0.14 16:0.26/0.14 17:0.35/0.14 18:0.33/0.11 19:0.54/0.13 20:0.65/0.17 21:0.84/0.18 22:0.96/0.24 23:0.96/0.24 24:0.96/0.26 25:0.96/0.24 26:0.94/0.23 27:0.87/0.19
+
+OPEN LOOP  heading after N spoken 90-degree turns (Qwen alone vs ring)
+  1 turns: Qwen 5/24  ring 24/24  Qwen says start 0 (start is truth 0)  unparsed 0
+  2 turns: Qwen 0/24  ring 24/24  Qwen says start 0 (start is truth 19)  unparsed 0
+  3 turns: Qwen 3/24  ring 24/24  Qwen says start 0 (start is truth 0)  unparsed 0
+  4 turns: Qwen 2/24  ring 24/24  Qwen says start 3 (start is truth 13)  unparsed 0
+
+EGO  one decision: left / right / straight to face the object
+  direct    text 192/384  ring 377/384  shuffled 133/384  text answers {'left': 383, 'right': 1, 'straight': 0, 'null': 0}
+  indirect  text 191/384  ring 239/384  shuffled 135/384  text answers {'left': 382, 'right': 1, 'straight': 1, 'null': 0}
+  all       text 383/768  ring 616/768  shuffled 268/768  text answers {'left': 765, 'right': 2, 'straight': 1, 'null': 0}
+  by egocentric angle (text/ring): -180:96/93 of 96  -135:96/69 of 96  -90:96/84 of 96  -45:95/85 of 96  0:0/53 of 96  45:0/68 of 96  90:0/77 of 96  135:0/87 of 96
+
+EPISODES  walk to the target (max steps per episode, 45-degree turns, 1-unit steps)
+  oracle          reached 32/32  step decisions ok 303/303  unparsed 0  mean final distance 0.55
+  ring            reached 25/32  step decisions ok 276/461  unparsed 0  mean final distance 4.28
+  ring_shuffled   reached 1/32  step decisions ok 185/935  unparsed 0  mean final distance 21.09
+  sensor_no_ring  reached 0/32  step decisions ok 455/960  unparsed 0  mean final distance 6.91
+  text            reached 0/32  step decisions ok 480/960  unparsed 0  mean final distance 5.52
