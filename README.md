@@ -50,6 +50,39 @@ The unit tests use a tiny randomly initialised Qwen3 and a word tokenizer. They 
 
 Run 2 changes two things. The plane is also read at a **probe position**, `<sentence> So the <object> is to the`, where Qwen is about to name the direction, and that position drives the ring. Text replies get 96 tokens and are parsed from a closing `Final:` line.
 
+## Sensation · Qwen feels where things are
+
+The ring already computes the one thing Qwen gets mirrored: where the target is relative to the body, $\arg(z_{target}\cdot\overline{z_{head}})$. `sensation.py` hands that answer to Qwen as a feeling. The angle becomes a 64-neuron bump, a small projector (64 → 256 → 2 × 2048, about 1.1M parameters) turns it into **2 soft tokens** placed inside the prompt, and Qwen stays frozen. Qwen is never told its heading or any compass word; it only has to put a sensation into words, the step it already does well (it named the correct side 32/32 times in MotorCircuitLLM2).
+
+Training: "Where is the X?" → "The X is to my right." etc., 12 training objects, the 8 grid angles with ±8° jitter, loss on the answer only, 500 steps. Every test uses the 6 held-out objects and puts Qwen-feeling next to Qwen-told-in-words:
+
+| Test | Sensation arm | Text arm |
+|---|---|---|
+| where | felt angle, "Where is the X?" (trained format) | "You are facing north. The X is to the east. Where is the X relative to you now…?" |
+| side | "Is the X on my left or on my right?" (never trained) | same, told in words |
+| turn | "Should I turn left or right to face the X?" (never trained) | same, told in words: the mirror test |
+| spin | 1-3 secret spins of ±90 or 180 degrees, integrated by the ring | the spins told in words |
+| between | angles halfway between two grid angles (never trained) | |
+| controls | no sensation tokens; sensation of a random angle | |
+
+```powershell
+git pull --ff-only
+python3.13 sensation.py
+git add -f results_sense/summary.txt results_sense/sense.json
+git commit -m "Qwen3-1.7B sensation run"
+git push
+```
+
+Then talk to it (this is the video part):
+
+```powershell
+python3.13 talk.py
+```
+
+`left`, `right`, `spin 180`, `walk 3` move the body; `go well` walks to the well with the ring steering while Qwen says where the well is at every step; `look` shows the true state for the viewer; anything else is a question ("Is the lamp behind me?"). Qwen hears none of your commands, only the felt direction of whatever object your question names.
+
+**What I expect.** Sensation beats words by a wide margin on `where` and `spin`. On `side` and `turn`, which it was never trained on, I expect sensation to transfer, and the decisive number is `turn`: if Qwen feels "it is to my right" and then says "turn right", the mirror is gone, because Qwen never had to rotate anything. If it feels right and still says "turn left", the mirror lives in Qwen's action step itself. Both outcomes are worth knowing. The token is a learned input, so a trained-format win on `where` alone would prove little; the untrained questions, held-out objects and between-angles are the real tests.
+
 ## Run 4 · think, then read
 
 Wording with no compass word ("toward the sunrise") reads only coarsely at the probe, because at that point Qwen has not worked out what the cue means. Run 4 lets Qwen say one sentence first ("Where is the well? Reply with one short sentence."), then reads the plane at `So the well is to the` placed **after Qwen's own words**. Qwen's words supply what it knows about the world; the plane, not its words, supplies the answer, and the ring still does every turn.

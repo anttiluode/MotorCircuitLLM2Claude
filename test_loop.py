@@ -94,5 +94,32 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(qwen.parse_direction('Facing east. Turn left.\nFinal: north', DIRECTIONS), 0)
 
 
+class SensationTests(unittest.TestCase):
+    def test_parse_ego(self):
+        import sensation as S
+        for deg, phrase in S.PHRASES.items():
+            self.assertEqual(S.parse_ego(f'The well is {phrase}.'), deg, phrase)
+        self.assertEqual(S.parse_ego('It is on your right side.'), 90)
+        self.assertIsNone(S.parse_ego('It is to the north.'))
+        self.assertEqual(S.parse_side('Turn right to face it.'), 'right')
+
+    def test_creature_feels(self):
+        import talk
+        c = talk.Creature()
+        self.assertAlmostEqual(np.degrees(c.felt('lamp')), 0, delta=1)   # lamp is north
+        c.turn(np.pi / 2)                                                 # now facing east
+        self.assertAlmostEqual(np.degrees(c.felt('lamp')), -90, delta=1)  # lamp on the left
+
+    def test_tiny_sensation_run(self):
+        import sensation as S
+        with tempfile.TemporaryDirectory() as out:
+            S.main(['--tiny', '--out', out, '--steps', '3', '--spin-trials', '4',
+                    '--max-new-tokens', '4', '--batch', '64'])
+            for f in ['sense.pt', 'sense.json', 'summary.txt']:
+                self.assertTrue(os.path.exists(os.path.join(out, f)), f)
+            p = S.load_projector(os.path.join(out, 'sense.pt'), 'cpu')
+            self.assertEqual(p.k, S.SENSE_TOKENS)
+
+
 if __name__ == '__main__':
     unittest.main()
