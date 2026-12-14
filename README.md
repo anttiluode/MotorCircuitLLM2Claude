@@ -1,0 +1,76 @@
+# MotorCircuitLLM2Claude · read, rotate, act
+
+[MotorCircuitLLM2](https://github.com/anttiluode/MotorCircuitLLM2) found that frozen Qwen3-1.7B holds a clean compass plane (0.98 alignment with a stated heading) but does not rotate it: after a requested turn the plane still points at the start. Asked to turn toward a piano on its left, it names the side correctly 32/32 times and then answers the turn correctly 4/32 times.
+
+This repository does not try to make Qwen turn. It gives the turning to a ring, the way the fly does it.
+
+```
+sentence ──► Qwen3-1.7B ──► compass plane at block b ──► bearing phasor  z_world
+                                                                     │
+heading ring (bump of 64 neurons) ──────────────────► heading phasor z_head
+                                                                     │
+                       egocentric angle = arg( z_world · conj(z_head) )   (fly-style vector step)
+                                                                     │
+                       |angle| < 22.5° → straight,  > 0 → right,  < 0 → left
+                                                                     │
+                       a turn shifts the ring's bump by ±45°  ◄──────┘
+```
+
+Qwen never sees its heading and is never asked for a direction word. Its only job is to put "where the thing is in the world" into its residual stream, which MotorCircuitLLM2 showed it does well. The ring holds the heading and does every rotation. The bump is shifted exactly by rotating its Fourier modes, and read back from the first mode.
+
+## Run
+
+Use the CUDA environment from QwenMotorCircuit / MotorCircuitLLM2. The checkpoint is pinned to the same revision (`70d244cc…`). One command runs every stage and prints the summary after each one.
+
+```powershell
+git pull --ff-only
+python3.13 -m pip install -r requirements.txt
+python3.13 -m unittest -v test_loop
+python3.13 loop.py
+python3.13 plot.py
+```
+
+For less memory: `python3.13 loop.py --batch 4`. To repeat a single stage: `python3.13 loop.py --stages ego` (the `ego` and `episodes` stages need the `plane.npz` written by `sensor`). Then send back:
+
+```powershell
+git add -f results/summary.txt results/*.json results/*.png
+git commit -m "Qwen3-1.7B run"
+git push
+```
+
+The unit tests use a tiny randomly initialised Qwen3 and a word tokenizer. They check the plumbing only.
+
+## Stages
+
+**sensor.** Fit the compass plane by orthogonal Procrustes on 12 training objects × 8 directions × 4 wordings that contain a compass word ("The piano is to the east."). Choose the block on 6 validation objects. Test on 6 held-out objects with the same wordings and, separately, with wordings that contain **no compass word**: "The piano is toward the sunrise", "…in the direction of the pole star", "Face the gap between the sunset and the midday sun and you face the piano" (northern hemisphere). Strict scores use the training mean. Centred scores subtract a label-free mean of each template, taken over validation objects and all eight directions. The shuffled-label plane is the control. `circle.png` shows the held-out points in the plane.
+
+**openloop.** "You are facing north. Then you turn left by 90 degrees. … Which compass direction are you facing now?" for 1–4 turns. Qwen answers in words; the ring answers by shifting its bump. "Qwen says start" counts replies that name the starting heading.
+
+**ego.** One decision. Qwen in words is told its heading and the scene and asked: left, right or straight? The ring arm reads the scene sentence alone through the plane and uses the ring's heading. 6 held-out objects × 8 headings × 8 bearings × 2 wording families = 768 scenes. When the object is directly behind, either turn counts as correct, so chance is not one third. **Use the shuffled-label plane as the chance line.**
+
+**episodes.** 32 walks to a target 4–7 units away. Each step the creature gets one sentence with the target's bearing (rounded to 8 directions; half the episodes use the no-compass-word wording) and takes one action: turn 45° left, turn 45° right, or step 1 unit. Arms:
+
+| Arm | Bearing from | Heading from |
+|---|---|---|
+| oracle | true bearing | true heading |
+| ring | Qwen's plane | the ring |
+| ring_shuffled | shuffled-label plane | the ring |
+| sensor_no_ring | Qwen's plane | none (treats the world bearing as egocentric) |
+| text | Qwen in words | told to Qwen in words each step |
+
+The text arm is told its true heading every step, which is generous. An unparsed reply wastes the step. Episode objects are the held-out test objects. `episodes.png` draws every path.
+
+## What I expect, written before the first real run
+
+* The plane reads compass words at 0.9 or better on held-out objects at some block in the late teens or low twenties, with all 8 neighbours in order.
+* The no-compass-word family is the real test, because direct wording could be solved by a word lookup. I expect the four cardinal cues to work and the "gap between" diagonals to be weaker.
+* In openloop, Qwen degrades with each added turn and often names the starting heading. The ring is exact by construction.
+* In ego and episodes, the ring arm beats the text arm by a wide margin, and both controls collapse. sensor_no_ring only succeeds when the creature happens to face north, which shows the integrator is doing real work.
+
+## What this does and does not show
+
+The ring's rotation is engineered: it is exact by construction, so a ring win is a system result, not a discovery about Qwen. What is being measured is whether Qwen's own hidden geometry, read directly with no words parsed, is a good enough sensor to close the loop, including for sentences that contain no direction word. The write-back half (injecting the ring's heading into Qwen's compass plane) is in MotorCircuitLLM2. Centring uses validation-object means over a balanced set of directions, the same assumption as Brain IV's recalibration.
+
+## Files
+
+`ring.py` heading ring and phasor arithmetic · `world.py` scenes, wordings and walks · `sensor.py` the compass plane · `qwen.py` model, hidden states, replies · `loop.py` the stages · `plot.py` pictures · `test_loop.py` offline tests
